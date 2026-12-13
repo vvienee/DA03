@@ -15,15 +15,15 @@ enable
 configure terminal
 hostname R1
 interface FastEthernet0/0
- ip address 192.168.X.1 255.255.255.128
+ ip address 192.168.15.1 255.255.255.128
  no shutdown
 exit
 interface FastEthernet1/0
- ip address 192.168.X.193 255.255.255.224
+ ip address 192.168.15.193 255.255.255.224
  no shutdown
 exit
 interface FastEthernet0/1
- ip address 192.168.X.249 255.255.255.252
+ ip address 192.168.15.249 255.255.255.252
  no shutdown
 exit
 end
@@ -37,15 +37,15 @@ enable
 configure terminal
 hostname R2
 interface FastEthernet0/0
- ip address 192.168.X.250 255.255.255.252
+ ip address 192.168.15.250 255.255.255.252
  no shutdown
 exit
 interface FastEthernet0/1
- ip address 192.168.X.253 255.255.255.252
+ ip address 192.168.15.253 255.255.255.252
  no shutdown
 exit
 interface FastEthernet1/0
- ip address 192.168.X.241 255.255.255.248
+ ip address 192.168.15.241 255.255.255.248
  no shutdown
 exit
 end
@@ -59,15 +59,15 @@ enable
 configure terminal
 hostname R3
 interface FastEthernet0/0
- ip address 192.168.X.129 255.255.255.192
+ ip address 192.168.15.129 255.255.255.192
  no shutdown
 exit
 interface FastEthernet1/0
- ip address 192.168.X.225 255.255.255.240
+ ip address 192.168.15.225 255.255.255.240
  no shutdown
 exit
 interface FastEthernet0/1
- ip address 192.168.X.254 255.255.255.252
+ ip address 192.168.15.254 255.255.255.252
  no shutdown
 exit
 end
