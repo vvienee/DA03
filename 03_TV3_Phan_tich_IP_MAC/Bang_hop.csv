@@ -1,0 +1,9 @@
+﻿Dong,Doan,Source MAC,Destination MAC,Source IP,Destination IP,TTL,Anh
+A1,PC-S1 -> SW1,,,,,,
+A2,SW1 -> PC-S2,,,,,,
+B1,PC-S1 -> R1 Fa0/0,,,,,,
+B2,R1 Fa1/0 -> PC-IT1,,,,,,
+C1,PC-S1 -> SW1 -> R1 Fa0/0,,,,,,
+C2,R1 Fa0/1 -> R2 Fa0/0,,,,,,
+C3,R2 Fa0/1 -> R3 Fa0/1,,,,,,
+C4,R3 Fa0/0 -> SW3 -> PC-M1,,,,,,

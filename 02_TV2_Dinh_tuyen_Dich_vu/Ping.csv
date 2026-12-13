@@ -1,0 +1,13 @@
+﻿Giai doan,Nguon,PC-S1,PC-S2,PC-IT1,PC-M1,PC-M2,PC-HR1,DHCP-DNS,WEB
+Static,PC-S1,-,,,,,,,
+Static,PC-S2,,-,,,,,,
+Static,PC-IT1,,,-,,,,,
+Static,PC-M1,,,,-,,,,
+Static,PC-M2,,,,,-,,,
+Static,PC-HR1,,,,,,-,,
+DHCP,PC-S1,-,,,,,,,
+DHCP,PC-S2,,-,,,,,,
+DHCP,PC-IT1,,,-,,,,,
+DHCP,PC-M1,,,,-,,,,
+DHCP,PC-M2,,,,,-,,,
+DHCP,PC-HR1,,,,,,-,,

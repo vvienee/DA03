@@ -1,0 +1,8 @@
+﻿TV1 | MSSV: ______ | Họ tên: ______ | Đóng góp: ___%
+TV2 | MSSV: ______ | Họ tên: ______ | Đóng góp: ___%
+TV3 | MSSV: ______ | Họ tên: ______ | Đóng góp: ___%
+Tổng đóng góp: 100%
+XX = ___ + ___ + ___ = ___
+Block: 192.168.___.0/24
+Website: www.nhom___.lab
+Dùng đúng thông tin này ở trang đầu Report.pdf và trên index.html.
