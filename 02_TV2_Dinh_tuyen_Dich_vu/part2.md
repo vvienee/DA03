@@ -1,6 +1,5 @@
 # ĐÁP ÁN PART 2 — BÀI LAB PACKET TRACER (X = 15)
 
-> **Lưu ý:** Thực hiện các thao tác xóa/sửa cấu hình trên bản sao (`Lab_test.pkt`), sau đó quay về bản làm việc chính (`Lab.pkt`) để xuất cấu hình cuối cùng.
 
 ---
 
