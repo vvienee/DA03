@@ -1,11 +1,11 @@
-﻿+===============+==========+======================+==========+
++===============+==========+======================+==========+
 | Vai trò       | MSSV     | Họ và tên            | Đóng góp |
 +===============+==========+======================+==========+
-| Thành viên 01 | 25120270 | Huỳnh Thị Ngọc Quyên | ___%     |
-| Thành viên 02 | 25120267 | Văn Thành Phát       | ___%     |
-| Thành viên 03 | 25120258 | Ma Thị Ngọc Diễm     | ___%     |
+| Thành viên 01 | 25120267 | Văn Thành Phát       | ___%     |
+| Thành viên 02 | 25120258 | Ma Thị Ngọc Diễm     | ___%     |
+| Thành viên 03 | 25120270 | Huỳnh Thị Ngọc Quyên | ___%     |
 +===============+==========+======================+==========+
-XX = 0 + 7 + 8 = 15
+XX = 7 + 8 + 0 = 15
 Block: 192.168.15.0/24
 Website: www.nhom15.lab
-Dùng đúng thông tin này ở trang đầu Report.pdf và trên index.html.
+Dùng đúng thông tin và thứ tự này ở trang đầu Report.pdf, trên index.html và tên file 25120267_25120258_25120270.zip.
