@@ -4,7 +4,7 @@
 
 ---
 
-## 3.1 Chuẩn bị & Bảng địa chỉ IP / MAC thực tế của thiết bị
+## 3.1. Chuẩn bị & Bảng địa chỉ IP / MAC thực tế của thiết bị
 
 Sau khi hoàn thành Part 2 (6 máy PC đã nhận địa chỉ IP động từ DHCP-DNS Server `192.168.15.242`), trước mỗi kịch bản khảo sát nhóm thực hiện làm sạch bộ nhớ đệm bằng các lệnh:
 - Trên các máy PC: `arp -d` (kiểm tra lại qua `arp -a` báo `No ARP Entries Found`).
@@ -34,7 +34,7 @@ Bảng tổng hợp địa chỉ IP thực tế và địa chỉ MAC (đo bằng
 
 ---
 
-## 3.2 Kịch bản A: Cùng một Subnet (`PC-S1` ping `PC-S2`)
+## 3.2. Kịch bản A: Cùng một Subnet (`PC-S1` ping `PC-S2`)
 
 Từ `PC-S1` (`192.168.15.2`), chạy lệnh `ping 192.168.15.3` tới `PC-S2` trong cùng LAN Sales (`192.168.15.0/25`) và theo dõi từng bước qua **Capture/Forward**:
 
@@ -60,7 +60,7 @@ Từ `PC-S1` (`192.168.15.2`), chạy lệnh `ping 192.168.15.3` tới `PC-S2` t
 
 ---
 
-## 3.3 Kịch bản B: Khác Subnet, Cùng một Router (`PC-S1` ping `PC-IT1`)
+## 3.3. Kịch bản B: Khác Subnet, Cùng một Router (`PC-S1` ping `PC-IT1`)
 
 Từ `PC-S1` (`192.168.15.2`), chạy lệnh `ping 192.168.15.194` tới `PC-IT1` thuộc LAN IT (`192.168.15.192/27`). Quan sát cùng một gói ICMP Echo Request (`ID: 0x0013`, `TYPE: 0x08`) ở hai phía cổng vào `Fa0/0` (**Inbound**) và cổng ra `Fa1/0` (**Outbound**) của router `R1`:
 
@@ -75,7 +75,7 @@ Từ `PC-S1` (`192.168.15.2`), chạy lệnh `ping 192.168.15.194` tới `PC-IT1
 
 ---
 
-## 3.4 Kịch bản C: Đi qua 3 Router (`PC-S1` ping `PC-M1`)
+## 3.4. Kịch bản C: Đi qua 3 Router (`PC-S1` ping `PC-M1`)
 
 Sau khi làm sạch toàn bộ bảng ARP và MAC trên cả mạng, từ `PC-S1` (`192.168.15.2`) chạy lệnh `ping 192.168.15.130` tới `PC-M1` thuộc LAN Marketing (`192.168.15.128/26`).
 
@@ -108,7 +108,7 @@ Sau khi làm sạch toàn bộ bảng ARP và MAC trên cả mạng, từ `PC-S1
 
 ---
 
-## 3.5 Trả lời 7 câu hỏi Part 3
+## 3.5. Trả lời 7 câu hỏi Part 3
 
 ### Câu 1: Trong Kịch bản C, `PC-S1` gửi ARP Request hỏi IP của `PC-M1` hay hỏi IP của Gateway? `PC-S1` quyết định dựa trên cơ sở nào?
 * **Trả lời:** `PC-S1` gửi ARP Request cho **địa chỉ IP của Default Gateway là `192.168.15.1`** (cổng `R1 Fa0/0`), **không** hỏi IP của `PC-M1` (`192.168.15.130`).
@@ -141,7 +141,7 @@ Sau khi làm sạch toàn bộ bảng ARP và MAC trên cả mạng, từ `PC-S1
 * **Giá trị ghi nhận:** Dòng phản hồi hiển thị `Reply from 192.168.15.130: bytes=32 time=1ms TTL=125` → **`TTL = 125`**.
 * **Giải thích:** Con số `TTL=125` hiển thị ở dòng `Reply from...` là giá trị `TTL` của gói **ICMP Echo Reply** trên chiều quay về từ `PC-M1` tới `PC-S1`. Trong Cisco Packet Tracer, `PC-M1` khởi tạo gói ICMP Echo Reply với giá trị mặc định **`TTL = 128`**. Trên đường quay về (`PC-M1 → SW3 → R3 → R2 → R1 → SW1 → PC-S1`), gói tin đi qua đúng **3 router** (`R3`, `R2`, `R1`); mỗi router giảm `TTL` đi `1` đơn vị: `128 - 1 - 1 - 1 = 125` (hai switch `SW3` và `SW1` hoạt động ở tầng liên kết dữ liệu nên không giảm `TTL`).
 
-![Hình 3.12: Bằng chứng Câu 2 & Câu 3 — Lần ping thứ hai đạt 0% loss với giá trị phản hồi TTL=125](Anh/Cau3_Ping_Lan2_TTL.png)
+![Hình 3.12: Bằng chứng Câu 2 & Câu 3 — Lần ping thứ hai đạt 0% loss với giá trị phản hồi TTL = 125](Anh/Cau3_Ping_Lan2_TTL.png)
 
 ---
 
