@@ -3,7 +3,7 @@
 
 ---
 
-## Câu 1 · Số route
+## Câu 1 · Số route.
 * **Số tuyến tĩnh (`S`) trên ba router:**
   * **R1:** 4 tuyến `S` (tới `192.168.15.128/26`, `192.168.15.224/28`, `192.168.15.240/29`, `192.168.15.252/30` qua next-hop `192.168.15.250`).
   * **R2:** 4 tuyến `S` (tới `192.168.15.0/25` và `192.168.15.192/27` qua `192.168.15.249`; tới `192.168.15.128/26` và `192.168.15.224/28` qua `192.168.15.254`).
@@ -20,7 +20,7 @@
 
 ---
 
-## Câu 2 · Longest prefix match
+## Câu 2 · Longest prefix match.
 * **Thao tác trên bản sao của R2:**
   * Gỡ hai tuyến riêng lẻ của Sales và IT:
     ```ios
@@ -37,7 +37,7 @@
 
 ---
 
-## Câu 3 · IP trùng subnet
+## Câu 3 · IP trùng subnet.
 * **Thao tác trên bản sao của R1:** Vào `interface FastEthernet1/0` và cấu hình `ip address 192.168.15.2 255.255.255.128` trong khi `FastEthernet0/0` đang cấu hình `192.168.15.1 255.255.255.128`.
 * **Thông báo IOS trả về:**
   ```text
@@ -49,7 +49,7 @@
 
 ---
 
-## Câu 4 · DHCP relay
+## Câu 4 · DHCP relay.
 * **Thao tác kiểm tra:** Vào **Simulation → Edit Filters → DHCP**; chuyển một PC phía R1 sang **Static** rồi chọn lại **DHCP** để tạo phiên xin cấp mới; mở **PDU Details** của bản tin **DHCP Discover** trước và sau khi đi qua **R1**.
 * **Thông số gói DHCP Discover trước và sau relay:**
   * **Trước khi vào R1 (từ PC gửi ra):**
@@ -64,7 +64,7 @@
 
 ---
 
-## Câu 5 · Mở Web
+## Câu 5 · Mở Web.
 * **Thao tác kiểm tra:** Đảm bảo PC chưa có cache DNS, bật **Simulation** (chọn các giao thức **DNS, TCP, HTTP**, kèm **ARP** nếu quan sát thấy) và mở **Web Browser** truy cập `http://www.nhom15.lab`.
 * **Trình bày diễn biến các sự kiện khi chưa cache DNS:**
   1. **ARP (nếu bảng ARP chưa có MAC của gateway/next-hop):** PC phát **ARP Request** (broadcast) hỏi địa chỉ MAC của Default Gateway (`192.168.15.1`) và nhận **ARP Reply** (unicast) trước khi gửi gói tin IP ra ngoài LAN.
