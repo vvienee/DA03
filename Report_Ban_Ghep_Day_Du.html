@@ -341,75 +341,67 @@
 <h3>1. C&#225;c c&#226;u lệnh cấu h&#236;nh tr&#234;n 3 Router (<code>R1</code>, <code>R2</code>, <code>R3</code>) v&#224; 5 Switch (<code>SW1</code>–<code>SW5</code>):</h3>
 <ul>
 <li><strong>Tr&#234;n Router <code>R1</code> (Headquarters — Sales &amp; IT):</strong></li>
-<p>```text</p>
-<p>enable</p>
-<p>configure terminal</p>
-<p>hostname R1</p>
-<p>interface FastEthernet0/0</p>
-<p>ip address 192.168.15.1 255.255.255.128</p>
-<p>no shutdown</p>
-<p>exit</p>
-<p>interface FastEthernet1/0</p>
-<p>ip address 192.168.15.193 255.255.255.224</p>
-<p>no shutdown</p>
-<p>exit</p>
-<p>interface FastEthernet0/1</p>
-<p>ip address 192.168.15.249 255.255.255.252</p>
-<p>no shutdown</p>
-<p>exit</p>
-<p>end</p>
-<p>```</p>
+<pre><code>enable
+configure terminal
+hostname R1
+interface FastEthernet0/0
+ip address 192.168.15.1 255.255.255.128
+no shutdown
+exit
+interface FastEthernet1/0
+ip address 192.168.15.193 255.255.255.224
+no shutdown
+exit
+interface FastEthernet0/1
+ip address 192.168.15.249 255.255.255.252
+no shutdown
+exit
+end</code></pre>
 </ul>
 <ul>
 <li><strong>Tr&#234;n Router <code>R2</code> (Server Room &amp; Transit Links):</strong></li>
-<p>```text</p>
-<p>enable</p>
-<p>configure terminal</p>
-<p>hostname R2</p>
-<p>interface FastEthernet0/0</p>
-<p>ip address 192.168.15.250 255.255.255.252</p>
-<p>no shutdown</p>
-<p>exit</p>
-<p>interface FastEthernet0/1</p>
-<p>ip address 192.168.15.253 255.255.255.252</p>
-<p>no shutdown</p>
-<p>exit</p>
-<p>interface FastEthernet1/0</p>
-<p>ip address 192.168.15.241 255.255.255.248</p>
-<p>no shutdown</p>
-<p>exit</p>
-<p>end</p>
-<p>```</p>
+<pre><code>enable
+configure terminal
+hostname R2
+interface FastEthernet0/0
+ip address 192.168.15.250 255.255.255.252
+no shutdown
+exit
+interface FastEthernet0/1
+ip address 192.168.15.253 255.255.255.252
+no shutdown
+exit
+interface FastEthernet1/0
+ip address 192.168.15.241 255.255.255.248
+no shutdown
+exit
+end</code></pre>
 </ul>
 <ul>
 <li><strong>Tr&#234;n Router <code>R3</code> (Branch Office — Marketing &amp; HR):</strong></li>
-<p>```text</p>
-<p>enable</p>
-<p>configure terminal</p>
-<p>hostname R3</p>
-<p>interface FastEthernet0/0</p>
-<p>ip address 192.168.15.129 255.255.255.192</p>
-<p>no shutdown</p>
-<p>exit</p>
-<p>interface FastEthernet1/0</p>
-<p>ip address 192.168.15.225 255.255.255.240</p>
-<p>no shutdown</p>
-<p>exit</p>
-<p>interface FastEthernet0/1</p>
-<p>ip address 192.168.15.254 255.255.255.252</p>
-<p>no shutdown</p>
-<p>exit</p>
-<p>end</p>
-<p>```</p>
+<pre><code>enable
+configure terminal
+hostname R3
+interface FastEthernet0/0
+ip address 192.168.15.129 255.255.255.192
+no shutdown
+exit
+interface FastEthernet1/0
+ip address 192.168.15.225 255.255.255.240
+no shutdown
+exit
+interface FastEthernet0/1
+ip address 192.168.15.254 255.255.255.252
+no shutdown
+exit
+end</code></pre>
 </ul>
 <ul>
 <li><strong>Tr&#234;n 5 Switch (<code>SW1</code>, <code>SW2</code>, <code>SW3</code>, <code>SW4</code>, <code>SW5</code>):</strong> Giữ cấu h&#236;nh chuyển mạch tầng 2 mặc định v&#224; chỉ đặt hostname tương ứng:</li>
-<p>```text</p>
-<p>enable</p>
-<p>configure terminal</p>
-<p>hostname SW1</p>
-<p>end</p>
-<p>```</p>
+<pre><code>enable
+configure terminal
+hostname SW1
+end</code></pre>
 <p><em>(Thực hiện tương tự cho <code>SW2</code>, <code>SW3</code>, <code>SW4</code>, <code>SW5</code>).</em></p>
 </ul>
 <h3>2. Cấu h&#236;nh địa chỉ IP tĩnh cho 2 Server v&#224; IP tĩnh tạm thời cho 6 PC (khi kiểm thử định tuyến):</h3>
@@ -439,32 +431,26 @@
 <h3>1. C&#225;c lệnh định tuyến tĩnh đ&#227; cấu h&#236;nh (kh&#244;ng d&#249;ng default route, kh&#244;ng d&#249;ng RIP/OSPF):</h3>
 <ul>
 <li><strong>Tr&#234;n <code>R1</code> (4 tuyến tĩnh qua next-hop <code>192.168.15.250</code>):</strong></li>
-<p>```text</p>
-<p>configure terminal</p>
-<p>ip route 192.168.15.128 255.255.255.192 192.168.15.250</p>
-<p>ip route 192.168.15.224 255.255.255.240 192.168.15.250</p>
-<p>ip route 192.168.15.240 255.255.255.248 192.168.15.250</p>
-<p>ip route 192.168.15.252 255.255.255.252 192.168.15.250</p>
-<p>end</p>
-<p>```</p>
+<pre><code>configure terminal
+ip route 192.168.15.128 255.255.255.192 192.168.15.250
+ip route 192.168.15.224 255.255.255.240 192.168.15.250
+ip route 192.168.15.240 255.255.255.248 192.168.15.250
+ip route 192.168.15.252 255.255.255.252 192.168.15.250
+end</code></pre>
 <li><strong>Tr&#234;n <code>R2</code> (2 tuyến tĩnh qua <code>192.168.15.249</code> v&#224; 2 tuyến tĩnh qua <code>192.168.15.254</code>):</strong></li>
-<p>```text</p>
-<p>configure terminal</p>
-<p>ip route 192.168.15.0   255.255.255.128 192.168.15.249</p>
-<p>ip route 192.168.15.192 255.255.255.224 192.168.15.249</p>
-<p>ip route 192.168.15.128 255.255.255.192 192.168.15.254</p>
-<p>ip route 192.168.15.224 255.255.255.240 192.168.15.254</p>
-<p>end</p>
-<p>```</p>
+<pre><code>configure terminal
+ip route 192.168.15.0   255.255.255.128 192.168.15.249
+ip route 192.168.15.192 255.255.255.224 192.168.15.249
+ip route 192.168.15.128 255.255.255.192 192.168.15.254
+ip route 192.168.15.224 255.255.255.240 192.168.15.254
+end</code></pre>
 <li><strong>Tr&#234;n <code>R3</code> (4 tuyến tĩnh qua next-hop <code>192.168.15.253</code>):</strong></li>
-<p>```text</p>
-<p>configure terminal</p>
-<p>ip route 192.168.15.0   255.255.255.128 192.168.15.253</p>
-<p>ip route 192.168.15.192 255.255.255.224 192.168.15.253</p>
-<p>ip route 192.168.15.240 255.255.255.248 192.168.15.253</p>
-<p>ip route 192.168.15.248 255.255.255.252 192.168.15.253</p>
-<p>end</p>
-<p>```</p>
+<pre><code>configure terminal
+ip route 192.168.15.0   255.255.255.128 192.168.15.253
+ip route 192.168.15.192 255.255.255.224 192.168.15.253
+ip route 192.168.15.240 255.255.255.248 192.168.15.253
+ip route 192.168.15.248 255.255.255.252 192.168.15.253
+end</code></pre>
 </ul>
 <figure class="report-fig">
   <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R1_config_route.png" alt="Kiểm tra c&#225;c lệnh ip route trong running-config của R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
@@ -771,11 +757,9 @@ end
 <h3>C&#226;u 02 &#183; Quy tắc Longest Prefix Match khi gộp tuyến tr&#234;n <code>R2</code></h3>
 <ul>
 <li><strong>Thao t&#225;c thử nghiệm tr&#234;n bản sao của <code>R2</code>:</strong></li>
-<p>```text</p>
-<p>no ip route 192.168.15.0 255.255.255.128 192.168.15.249</p>
-<p>no ip route 192.168.15.192 255.255.255.224 192.168.15.249</p>
-<p>ip route 192.168.15.0 255.255.255.0 192.168.15.249</p>
-<p>```</p>
+<pre><code>no ip route 192.168.15.0 255.255.255.128 192.168.15.249
+no ip route 192.168.15.192 255.255.255.224 192.168.15.249
+ip route 192.168.15.0 255.255.255.0 192.168.15.249</code></pre>
 <li><strong>Kết quả &amp; Giải th&#237;ch theo quy tắc Longest Prefix Match:</strong></li>
 <li><strong>Mạng vẫn hoạt động Đ&#218;NG cho c&#225;c g&#243;i đi Sales, IT, Marketing v&#224; HR.</strong></li>
 <li><strong>Với g&#243;i tin đi tới Sales (<code>192.168.15.0/25</code>) hoặc IT (<code>192.168.15.192/27</code>):</strong> Tr&#234;n <code>R2</code> chỉ khớp duy nhất với tuyến tổng hợp <strong><code>192.168.15.0/24</code></strong> n&#234;n được chuyển sang <strong><code>R1</code> (<code>192.168.15.249</code>)</strong> tới đ&#250;ng đ&#237;ch.</li>
@@ -796,9 +780,7 @@ end
 <ul>
 <li><strong>Thao t&#225;c thử nghiệm tr&#234;n <code>R1</code>:</strong> Khi <code>FastEthernet0/0</code> đang d&#249;ng <code>192.168.15.1/25</code>, thử g&#225;n <code>ip address 192.168.15.2 255.255.255.128</code> cho cổng <code>FastEthernet1/0</code>.</li>
 <li><strong>Th&#244;ng b&#225;o của Router (Cisco IOS):</strong></li>
-<p>```text</p>
-<p>% 192.168.15.0 overlaps with FastEthernet0/0</p>
-<p>```</p>
+<pre><code>% 192.168.15.0 overlaps with FastEthernet0/0</code></pre>
 <li><strong>Giải th&#237;ch v&#236; sao hai cổng của c&#249;ng một router phải thuộc hai subnet kh&#225;c nhau:</strong></li>
 <p>Chức năng cốt l&#245;i của router ở tầng mạng (Layer 3) l&#224; định tuyến g&#243;i tin <strong>giữa c&#225;c mạng con (subnets) kh&#225;c nhau</strong>, trong đ&#243; mỗi cổng vật l&#253; của router x&#225;c lập một miền quảng b&#225; ri&#234;ng tương ứng với một mục mạng kết nối trực tiếp (<code>C</code>) duy nhất trong bảng định tuyến. Nếu hai cổng c&#249;ng thuộc một dải subnet <code>192.168.15.0/25</code>, bảng định tuyến sẽ bị mơ hồ (ambiguous routing) kh&#244;ng thể quyết định phải đẩy g&#243;i tin c&#243; đ&#237;ch thuộc <code>192.168.15.0/25</code> ra cổng <code>Fa0/0</code> hay <code>Fa1/0</code>.</p>
 </ul>
@@ -814,11 +796,11 @@ end
 <li><strong>Trước khi v&#224;o <code>R1</code> (<code>Inbound PDU Details</code> tại <code>R1</code>):</strong></li>
 <li><code>Source IP</code>: <strong><code>0.0.0.0</code></strong> (PC chưa được cấp địa chỉ IP).</li>
 <li><code>Destination IP</code>: <strong><code>255.255.255.255</code></strong> (g&#243;i quảng b&#225; nội bộ LAN).</li>
-<li><code>Relay Agent IP (giaddr)</code>: <strong><code>0.0.0.0</code></strong>.</li>
+<li><code>Relay Agent Address (giaddr)</code>: <strong><code>0.0.0.0</code></strong>.</li>
 <li><strong>Sau khi ra khỏi <code>R1</code> (<code>Outbound PDU Details</code> tại <code>R1</code> hướng về server):</strong></li>
-<li><code>Source IP</code>: IP cổng của <code>R1</code> gửi g&#243;i unicast tới server (<code>192.168.15.249</code> hoặc <code>192.168.15.1</code> theo PDU thực tế).</li>
+<li><code>Source IP</code>: <strong><code>192.168.15.1</code></strong> (IP giao diện cổng LAN <code>Fa0/0</code> của relay agent <code>R1</code> khi phát gói unicast tới server).</li>
 <li><code>Destination IP</code>: <strong><code>192.168.15.242</code></strong> (đổi th&#224;nh g&#243;i unicast gửi thẳng tới <code>DHCP-DNS</code> nhờ <code>ip helper-address</code>).</li>
-<li><code>Relay Agent IP (giaddr)</code>: <strong><code>192.168.15.1</code></strong> (<code>R1</code> ghi địa chỉ IP của cổng nhận g&#243;i Discover l&#224; <code>Fa0/0</code> v&#224;o trường <code>giaddr</code>).</li>
+<li><code>Relay Agent Address (giaddr)</code>: <strong><code>192.168.15.1</code></strong> (<code>R1</code> ghi địa chỉ IP của cổng nhận g&#243;i Discover l&#224; <code>Fa0/0</code> v&#224;o trường <code>giaddr</code>).</li>
 <li><strong>C&#225;ch DHCP Server chọn đ&#250;ng Pool:</strong> Khi nhận bản tin unicast, <code>DHCP-DNS</code> đọc trường <strong><code>giaddr = 192.168.15.1</code></strong>, đối chiếu thấy khớp với subnet <code>192.168.15.0/25</code> (Default Gateway <code>192.168.15.1</code> của pool <strong>Sales</strong>), từ đ&#243; chọn ch&#237;nh x&#225;c <strong>Sales pool</strong> để cấp địa chỉ <code>192.168.15.2/25</code> cho client.</li>
 </ul>
 <figure class="report-fig">

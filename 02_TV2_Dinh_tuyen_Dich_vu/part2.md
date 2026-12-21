@@ -274,9 +274,9 @@ end
     * `Destination IP`: **`255.255.255.255`** (gói quảng bá nội bộ LAN).
     * `Relay Agent IP (giaddr)`: **`0.0.0.0`**.
   * **Sau khi ra khỏi `R1` (`Outbound PDU Details` tại `R1` hướng về server):**
-    * `Source IP`: IP cổng của `R1` gửi gói unicast tới server (`192.168.15.249` hoặc `192.168.15.1` theo PDU thực tế).
+    * `Source IP`: **`192.168.15.1`** (IP giao diện cổng LAN `Fa0/0` của relay agent `R1` khi phát gói unicast tới server).
     * `Destination IP`: **`192.168.15.242`** (đổi thành gói unicast gửi thẳng tới `DHCP-DNS` nhờ `ip helper-address`).
-    * `Relay Agent IP (giaddr)`: **`192.168.15.1`** (`R1` ghi địa chỉ IP của cổng nhận gói Discover là `Fa0/0` vào trường `giaddr`).
+    * `Relay Agent Address (giaddr)`: **`192.168.15.1`** (`R1` ghi địa chỉ IP của cổng nhận gói Discover là `Fa0/0` vào trường `giaddr`).
 * **Cách DHCP Server chọn đúng Pool:** Khi nhận bản tin unicast, `DHCP-DNS` đọc trường **`giaddr = 192.168.15.1`**, đối chiếu thấy khớp với subnet `192.168.15.0/25` (Default Gateway `192.168.15.1` của pool **Sales**), từ đó chọn chính xác **Sales pool** để cấp địa chỉ `192.168.15.2/25` cho client.
 
 ![Minh chứng Câu 04 — Gói DHCP Discover trước khi vào R1 (Inbound)](hinh%20anh/Cau4_DHCP_Truoc_R1.png)
