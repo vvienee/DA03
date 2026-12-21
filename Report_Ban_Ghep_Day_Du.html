@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Báo cáo Project 3 - Nhóm 15 (25120267_25120258_25120270)</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 18mm 20mm; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13pt;
+    line-height: 1.5;
+    color: #111827;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 16px 24px;
+    background: #ffffff;
+  }
+  .cover-page {
+    border: 4px double #1e3a8a;
+    padding: 32px 28px;
+    min-height: 245mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    page-break-after: always;
+    text-align: center;
+  }
+  .cover-uni h2 { margin: 4px 0; font-size: 14pt; color: #1e3a8a; text-transform: uppercase; }
+  .cover-uni h3 { margin: 4px 0; font-size: 13.5pt; color: #1e3a8a; text-transform: uppercase; }
+  .cover-title { margin: 28px 0 18px; }
+  .cover-title .subj { font-size: 14pt; font-weight: bold; color: #1e3a8a; letter-spacing: 0.5px; }
+  .cover-title h1 { font-size: 20pt; color: #1e3a8a; margin: 12px 0; line-height: 1.35; }
+  .cover-meta { text-align: left; width: 92%; margin: 0 auto; font-size: 13pt; }
+  .cover-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12.5pt; }
+  .cover-table th, .cover-table td { border: 1px solid #1e3a8a; padding: 8px 10px; }
+  .cover-table th { background: #eff6ff; color: #1e3a8a; text-align: center; }
+  .cover-footer { font-size: 12.5pt; font-style: italic; margin-top: 24px; }
+
+  h1.part-heading {
+    color: #b91c1c;
+    font-size: 17pt;
+    border-bottom: 2px solid #b91c1c;
+    padding-bottom: 4px;
+    margin-top: 28px;
+    page-break-before: always;
+  }
+  h1.part-heading:first-of-type { page-break-before: avoid; }
+  h2 { color: #1d4ed8; font-size: 14.5pt; margin-top: 20px; margin-bottom: 8px; }
+  h3 { color: #1e40af; font-size: 13.5pt; margin-top: 16px; margin-bottom: 6px; }
+  h4 { color: #111827; font-size: 13pt; margin-top: 12px; margin-bottom: 4px; }
+  p, li { text-align: justify; margin: 5px 0; }
+  ul, ol { margin: 6px 0 10px 22px; padding: 0; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11pt;
+    background: #f3f4f6;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  pre.cli-block {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #1e3a8a;
+    padding: 10px 14px;
+    border-radius: 4px;
+    overflow-x: auto;
+    line-height: 1.35;
+    page-break-inside: avoid;
+  }
+  pre.cli-block code { background: none; padding: 0; font-size: 10.5pt; }
+  table.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 11.5pt;
+    page-break-inside: avoid;
+  }
+  table.report-table th, table.report-table td {
+    border: 1px solid #374151;
+    padding: 6px 8px;
+    vertical-align: middle;
+  }
+  table.report-table th { background: #f1f5f9; text-align: center; font-weight: bold; }
+  figure.report-fig {
+    margin: 14px auto 18px;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  figure.report-fig img {
+    max-width: 96%;
+    max-height: 115mm;
+    border: 1px solid #d1d5db;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  figure.report-fig figcaption {
+    font-size: 11.5pt;
+    font-style: italic;
+    margin-top: 6px;
+    color: #1f2937;
+  }
+  .missing-img {
+    border: 2px dashed #dc2626;
+    background: #fef2f2;
+    color: #991b1b;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 11.5pt;
+  }
+  hr.section-sep { border: none; border-top: 1px solid #cbd5e1; margin: 18px 0; }
+  @media print {
+    body { padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover-page">
+  <div class="cover-uni">
+    <h2>ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH</h2>
+    <h2>TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN</h2>
+    <h3>KHOA CÔNG NGHỆ THÔNG TIN</h3>
+    <p style="text-align:center;color:#1e3a8a;margin-top:8px;">────────────────────</p>
+  </div>
+
+  <div class="cover-title">
+    <div class="subj">MÔN HỌC: MẠNG MÁY TÍNH</div>
+    <h1>BÁO CÁO ĐỒ ÁN PROJECT 3:<br>STATIC ROUTING, VLSM AND IP/MAC ANALYSIS</h1>
+    <p style="text-align:center;font-size:12.5pt;margin-top:6px;">
+      <b>Khối địa chỉ nhóm (XX = 7 + 8 + 0 = 15):</b> <code>192.168.15.0/24</code> &nbsp;|&nbsp;
+      <b>Tên miền:</b> <code>www.nhom15.lab</code>
+    </p>
+  </div>
+
+  <div class="cover-meta">
+    <p><b>Giảng viên hướng dẫn:</b> Chung Thùy Linh &nbsp;&nbsp;&nbsp;&nbsp; <b>Lớp:</b> 25CTT4</p>
+    <table class="cover-table">
+      <thead>
+        <tr>
+          <th>Vai trò</th>
+          <th>MSSV (Student ID)</th>
+          <th>Họ và tên (Full name)</th>
+          <th>Phần phụ trách</th>
+          <th>Đóng góp (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;">Thành viên 01</td>
+          <td style="text-align:center;"><b>25120267</b></td>
+          <td><b>Văn Thành Phát</b></td>
+          <td>Part 01 (VLSM, Sơ đồ Logic) &amp; Tổng hợp báo cáo</td>
+          <td style="text-align:center;"><b>34%</b></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">Thành viên 02</td>
+          <td style="text-align:center;"><b>25120258</b></td>
+          <td><b>Ma Thị Ngọc Diễm</b></td>
+          <td>Part 02 (Static Routing, DHCP Relay, DNS, Web)</td>
+          <td style="text-align:center;"><b>33%</b></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;">Thành viên 03</td>
+          <td style="text-align:center;"><b>25120270</b></td>
+          <td><b>Huỳnh Thị Ngọc Quyên</b></td>
+          <td>Part 03 (Phân tích IP, MAC, TTL) &amp; Kiểm định gói nộp</td>
+          <td style="text-align:center;"><b>33%</b></td>
+        </tr>
+        <tr>
+          <td colspan="4" style="text-align:right;"><b>Tổng cộng (Total Contribution)</b></td>
+          <td style="text-align:center;"><b>100%</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cover-footer">
+    Thành phố Hồ Chí Minh, tháng 12 năm 2026
+  </div>
+</div>
+
+<h1 class="part-heading">PART 01: VLSM ADDRESS DESIGN AND LOGICAL NETWORK DIAGRAM</h1>
+<p><strong>Nh&#243;m 15 (<code>XX = 7 + 8 + 0 = 15</code>)</strong> &#183; Address Block: <code>192.168.15.0/24</code> &#183; Thực hiện: Văn Th&#224;nh Ph&#225;t (<code>25120267</code>)</p>
+<hr class="section-sep">
+<h2>1.1. X&#225;c định khối địa chỉ của nh&#243;m (<code>XX</code>) v&#224; Thiết kế chia mạng con VLSM (Requirement 1)</h2>
+<h3>1. Ph&#233;p t&#237;nh x&#225;c định <code>XX</code>:</h3>
+<p>Dựa tr&#234;n chữ số cuối c&#249;ng trong M&#227; số sinh vi&#234;n của ba th&#224;nh vi&#234;n trong nh&#243;m:</p>
+<ul>
+<li>Th&#224;nh vi&#234;n 01: <code>25120267</code> (Văn Th&#224;nh Ph&#225;t) → chữ số cuối l&#224; <strong><code>7</code></strong></li>
+<li>Th&#224;nh vi&#234;n 02: <code>25120258</code> (Ma Thị Ngọc Diễm) → chữ số cuối l&#224; <strong><code>8</code></strong></li>
+<li>Th&#224;nh vi&#234;n 03: <code>25120270</code> (Huỳnh Thị Ngọc Quy&#234;n) → chữ số cuối l&#224; <strong><code>0</code></strong></li>
+<li>Suy ra: <strong><code>XX = 7 + 8 + 0 = 15</code></strong> (nằm trong khoảng hợp lệ <code>0..27</code>).</li>
+<li>Khối địa chỉ IPv4 của to&#224;n c&#244;ng ty l&#224; <strong><code>192.168.15.0/24</code></strong> (256 địa chỉ từ <code>192.168.15.0</code> đến <code>192.168.15.255</code>) v&#224; t&#234;n miền nội bộ l&#224; <strong><code>www.nhom15.lab</code></strong>.</li>
+</ul>
+<h3>2. T&#237;nh to&#225;n số bit phần host (<code>h</code>) cho từng subnet theo thứ tự giảm dần số lượng host:</h3>
+<p>&#193;p dụng c&#244;ng thức t&#236;m số bit host nhỏ nhất <code>h</code> sao cho <code>2^h - 2 &gt;= Hosts needed</code>, độ d&#224;i tiền tố mạng l&#224; <code>Prefix = /(32 - h)</code> v&#224; k&#237;ch thước khối l&#224; <code>2^h</code> địa chỉ:</p>
+<ol>
+<li><strong>Sales (cần 100 hosts, R1 Fa0/0):</strong> Với <code>h = 6</code> th&#236; <code>2^6 - 2 = 62 &lt; 100</code> (kh&#244;ng đủ); với <strong><code>h = 7</code></strong> th&#236; <code>2^7 - 2 = 126 &gt;= 100</code> → chọn <strong><code>/25</code></strong> (<code>255.255.255.128</code>, k&#237;ch thước 128 địa chỉ: <code>.0</code> đến <code>.127</code>).</li>
+<li><strong>Marketing (cần 50 hosts, R3 Fa0/0):</strong> Với <code>h = 5</code> th&#236; <code>2^5 - 2 = 30 &lt; 50</code>; với <strong><code>h = 6</code></strong> th&#236; <code>2^6 - 2 = 62 &gt;= 50</code> → chọn <strong><code>/26</code></strong> (<code>255.255.255.192</code>, k&#237;ch thước 64 địa chỉ: <code>.128</code> đến <code>.191</code>).</li>
+<li><strong>IT (cần 25 hosts, R1 Fa1/0):</strong> Với <code>h = 4</code> th&#236; <code>2^4 - 2 = 14 &lt; 25</code>; với <strong><code>h = 5</code></strong> th&#236; <code>2^5 - 2 = 30 &gt;= 25</code> → chọn <strong><code>/27</code></strong> (<code>255.255.255.224</code>, k&#237;ch thước 32 địa chỉ: <code>.192</code> đến <code>.223</code>).</li>
+<li><strong>HR (cần 12 hosts, R3 Fa1/0):</strong> Với <code>h = 3</code> th&#236; <code>2^3 - 2 = 6 &lt; 12</code>; với <strong><code>h = 4</code></strong> th&#236; <code>2^4 - 2 = 14 &gt;= 12</code> → chọn <strong><code>/28</code></strong> (<code>255.255.255.240</code>, k&#237;ch thước 16 địa chỉ: <code>.224</code> đến <code>.239</code>).</li>
+<li><strong>Server (cần 5 hosts, R2 Fa1/0):</strong> Với <code>h = 2</code> th&#236; <code>2^2 - 2 = 2 &lt; 5</code>; với <strong><code>h = 3</code></strong> th&#236; <code>2^3 - 2 = 6 &gt;= 5</code> → chọn <strong><code>/29</code></strong> (<code>255.255.255.248</code>, k&#237;ch thước 8 địa chỉ: <code>.240</code> đến <code>.247</code>).</li>
+<li><strong>Link R1–R2 (cần 2 hosts, Point-to-point):</strong> Với <strong><code>h = 2</code></strong> th&#236; <code>2^2 - 2 = 2 &gt;= 2</code> → chọn <strong><code>/30</code></strong> (<code>255.255.255.252</code>, k&#237;ch thước 4 địa chỉ: <code>.248</code> đến <code>.251</code>).</li>
+<li><strong>Link R2–R3 (cần 2 hosts, Point-to-point):</strong> Với <strong><code>h = 2</code></strong> th&#236; <code>2^2 - 2 = 2 &gt;= 2</code> → chọn <strong><code>/30</code></strong> (<code>255.255.255.252</code>, k&#237;ch thước 4 địa chỉ: <code>.252</code> đến <code>.255</code>).</li>
+</ol>
+<h3>3. Bảng th&#244;ng tin quy hoạch 7 Subnet (Subnet Information Table):</h3>
+<table class="report-table"><thead><tr>
+<th>Subnet</th>
+<th>Hosts needed</th>
+<th>Ph&#233;p t&#237;nh bit host <code>h</code></th>
+<th>Prefix / Mask</th>
+<th>Network Address</th>
+<th>Host range</th>
+<th>Broadcast Address</th>
+<th>Gateway</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Sales</strong></td>
+<td>100</td>
+<td><code>2^7 - 2 = 126 &gt;= 100</code> (<code>h = 7</code>)</td>
+<td><code>/25</code> (<code>255.255.255.128</code>)</td>
+<td><code>192.168.15.0</code></td>
+<td><code>192.168.15.1 – 192.168.15.126</code></td>
+<td><code>192.168.15.127</code></td>
+<td><code>192.168.15.1</code></td>
+</tr>
+<tr>
+<td><strong>Marketing</strong></td>
+<td>50</td>
+<td><code>2^6 - 2 = 62 &gt;= 50</code> (<code>h = 6</code>)</td>
+<td><code>/26</code> (<code>255.255.255.192</code>)</td>
+<td><code>192.168.15.128</code></td>
+<td><code>192.168.15.129 – 192.168.15.190</code></td>
+<td><code>192.168.15.191</code></td>
+<td><code>192.168.15.129</code></td>
+</tr>
+<tr>
+<td><strong>IT</strong></td>
+<td>25</td>
+<td><code>2^5 - 2 = 30 &gt;= 25</code> (<code>h = 5</code>)</td>
+<td><code>/27</code> (<code>255.255.255.224</code>)</td>
+<td><code>192.168.15.192</code></td>
+<td><code>192.168.15.193 – 192.168.15.222</code></td>
+<td><code>192.168.15.223</code></td>
+<td><code>192.168.15.193</code></td>
+</tr>
+<tr>
+<td><strong>HR</strong></td>
+<td>12</td>
+<td><code>2^4 - 2 = 14 &gt;= 12</code> (<code>h = 4</code>)</td>
+<td><code>/28</code> (<code>255.255.255.240</code>)</td>
+<td><code>192.168.15.224</code></td>
+<td><code>192.168.15.225 – 192.168.15.238</code></td>
+<td><code>192.168.15.239</code></td>
+<td><code>192.168.15.225</code></td>
+</tr>
+<tr>
+<td><strong>Server</strong></td>
+<td>5</td>
+<td><code>2^3 - 2 = 6 &gt;= 5</code> (<code>h = 3</code>)</td>
+<td><code>/29</code> (<code>255.255.255.248</code>)</td>
+<td><code>192.168.15.240</code></td>
+<td><code>192.168.15.241 – 192.168.15.246</code></td>
+<td><code>192.168.15.247</code></td>
+<td><code>192.168.15.241</code></td>
+</tr>
+<tr>
+<td><strong>Link R1–R2</strong></td>
+<td>2</td>
+<td><code>2^2 - 2 = 2 &gt;= 2</code> (<code>h = 2</code>)</td>
+<td><code>/30</code> (<code>255.255.255.252</code>)</td>
+<td><code>192.168.15.248</code></td>
+<td><code>192.168.15.249 – 192.168.15.250</code></td>
+<td><code>192.168.15.251</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Link R2–R3</strong></td>
+<td>2</td>
+<td><code>2^2 - 2 = 2 &gt;= 2</code> (<code>h = 2</code>)</td>
+<td><code>/30</code> (<code>255.255.255.252</code>)</td>
+<td><code>192.168.15.252</code></td>
+<td><code>192.168.15.253 – 192.168.15.254</code></td>
+<td><code>192.168.15.255</code></td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3>4. Chứng minh c&#225;c subnet kh&#244;ng chồng lấn (Proof of Non-Overlapping Subnets):</h3>
+<ul>
+<li>Mọi địa chỉ mạng (Network Address) đều bắt đầu tại bội số chẵn của k&#237;ch thước khối (<code>0</code> chia hết cho <code>128</code>; <code>128</code> chia hết cho <code>64</code>; <code>192</code> chia hết cho <code>32</code>; <code>224</code> chia hết cho <code>16</code>; <code>240</code> chia hết cho <code>8</code>; <code>248</code> v&#224; <code>252</code> chia hết cho <code>4</code>).</li>
+<li>C&#225;c dải địa chỉ nối tiếp kh&#237;t nhau v&#224; rời nhau từng đ&#244;i một: <code>[0..127]</code>, <code>[128..191]</code>, <code>[192..223]</code>, <code>[224..239]</code>, <code>[240..247]</code>, <code>[248..251]</code>, <code>[252..255]</code>, địa chỉ mạng của subnet sau lu&#244;n bằng <code>Broadcast của subnet liền trước + 1</code>.</li>
+<li>Tổng dung lượng cấp ph&#225;t vừa kh&#237;t <code>128 + 64 + 32 + 16 + 8 + 4 + 4 = 256</code> địa chỉ của khối <code>192.168.15.0/24</code>, ho&#224;n to&#224;n <strong>kh&#244;ng c&#243; bất kỳ hai subnet n&#224;o giao nhau</strong>.</li>
+</ul>
+<hr class="section-sep">
+<h2>1.2. Gắn module <code>NM-1FE-TX</code> v&#224; Sơ đồ mạng Logic ho&#224;n chỉnh (Requirement 2)</h2>
+<h3>1. Bổ sung cổng <code>FastEthernet1/0</code> cho 3 Router Cisco 2811:</h3>
+<p>Mỗi router Cisco 2811 mặc định chỉ c&#243; 2 cổng <code>FastEthernet0/0</code> v&#224; <code>FastEthernet0/1</code>. Nh&#243;m mở tab <strong>Physical</strong> tr&#234;n <code>R1</code>, <code>R2</code>, <code>R3</code>, tắt nguồn, lắp th&#234;m module <strong><code>NM-1FE-TX</code></strong> v&#224;o khe mở rộng, bật nguồn trở lại v&#224; x&#225;c nhận cổng <strong><code>FastEthernet1/0</code></strong> qua lệnh <code>show ip interface brief</code>:</p>
+<figure class="report-fig">
+  <img src="01_TV1_VLSM_So_do/Anh/R1-FastEthernet.png" alt="Gắn module NM-1FE-TX xuất hiện cổng FastEthernet1/0 tr&#234;n R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>01_TV1_VLSM_So_do\Anh\R1-FastEthernet.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 1.</b> Gắn module NM-1FE-TX xuất hiện cổng FastEthernet1/0 tr&#234;n R1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="01_TV1_VLSM_So_do/Anh/R2-FastEthernet.png" alt="Gắn module NM-1FE-TX xuất hiện cổng FastEthernet1/0 tr&#234;n R2" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>01_TV1_VLSM_So_do\Anh\R2-FastEthernet.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 2.</b> Gắn module NM-1FE-TX xuất hiện cổng FastEthernet1/0 tr&#234;n R2</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="01_TV1_VLSM_So_do/Anh/R3-FastEthernet.png" alt="Gắn module NM-1FE-TX xuất hiện cổng FastEthernet1/0 tr&#234;n R3" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>01_TV1_VLSM_So_do\Anh\R3-FastEthernet.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 3.</b> Gắn module NM-1FE-TX xuất hiện cổng FastEthernet1/0 tr&#234;n R3</figcaption>
+</figure>
+<h3>2. Sơ đồ mạng Logic ho&#224;n chỉnh (Logical Network Diagram):</h3>
+<p>Sơ đồ mạng gồm 3 router <code>R1–R3</code>, 5 switch Cisco 2960 <code>SW1–SW5</code>, 6 m&#225;y PC v&#224; 2 m&#225;y chủ <code>DHCP-DNS</code>, <code>WEB</code>, đấu nối đ&#250;ng cổng theo bảng kết nối (d&#249;ng c&#225;p ch&#233;o Crossover cho hai li&#234;n kết <code>/30</code> giữa c&#225;c router v&#224; c&#225;p thẳng Straight-through cho c&#225;c mạng LAN), k&#232;m đầy đủ ghi ch&#250; địa chỉ 7 subnet, 9 cổng router, 2 server v&#224; địa chỉ IP thực tế do DHCP cấp tr&#234;n 6 PC:</p>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/So_do_cuoi.png" alt="Sơ đồ mạng Logic tổng thể của Nh&#243;m 15" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\So_do_cuoi.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 4.</b> Sơ đồ mạng Logic tổng thể của Nh&#243;m 15</figcaption>
+</figure>
+<h4>Ảnh ph&#243;ng to r&#245; n&#233;t từng ph&#226;n khu tr&#234;n sơ đồ:</h4>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/So_do_zoom_1_HQ_R1.png" alt="Ph&#243;ng to Khu vực Headquarters (R1: Sales LAN &amp; IT LAN)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\So_do_zoom_1_HQ_R1.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 5.</b> Ph&#243;ng to Khu vực Headquarters (R1: Sales LAN &amp; IT LAN)</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/So_do_zoom_2_Server_R2.png" alt="Ph&#243;ng to Khu vực Server Room &amp; hai li&#234;n kết /30 (R2: DHCP-DNS &amp; WEB)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\So_do_zoom_2_Server_R2.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 6.</b> Ph&#243;ng to Khu vực Server Room &amp; hai li&#234;n kết /30 (R2: DHCP-DNS &amp; WEB)</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/So_do_zoom_3_Branch_R3.png" alt="Ph&#243;ng to Khu vực Branch Office (R3: Marketing LAN &amp; HR LAN)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\So_do_zoom_3_Branch_R3.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 7.</b> Ph&#243;ng to Khu vực Branch Office (R3: Marketing LAN &amp; HR LAN)</figcaption>
+</figure>
+<hr class="section-sep">
+<h1 class="part-heading">PART 02: ADDRESSING, STATIC ROUTING AND NETWORK SERVICES</h1>
+<p><strong>Nh&#243;m 15 (<code>XX = 7 + 8 + 0 = 15</code>)</strong> &#183; Address Block: <code>192.168.15.0/24</code> &#183; Thực hiện: Ma Thị Ngọc Diễm (<code>25120258</code>)</p>
+<hr class="section-sep">
+<h2>2.1. Requirement 1: Cấu h&#236;nh địa chỉ IP, Subnet Mask v&#224; Default Gateway</h2>
+<h3>1. C&#225;c c&#226;u lệnh cấu h&#236;nh tr&#234;n 3 Router (<code>R1</code>, <code>R2</code>, <code>R3</code>) v&#224; 5 Switch (<code>SW1</code>–<code>SW5</code>):</h3>
+<ul>
+<li><strong>Tr&#234;n Router <code>R1</code> (Headquarters — Sales &amp; IT):</strong></li>
+<p>```text</p>
+<p>enable</p>
+<p>configure terminal</p>
+<p>hostname R1</p>
+<p>interface FastEthernet0/0</p>
+<p>ip address 192.168.15.1 255.255.255.128</p>
+<p>no shutdown</p>
+<p>exit</p>
+<p>interface FastEthernet1/0</p>
+<p>ip address 192.168.15.193 255.255.255.224</p>
+<p>no shutdown</p>
+<p>exit</p>
+<p>interface FastEthernet0/1</p>
+<p>ip address 192.168.15.249 255.255.255.252</p>
+<p>no shutdown</p>
+<p>exit</p>
+<p>end</p>
+<p>```</p>
+</ul>
+<ul>
+<li><strong>Tr&#234;n Router <code>R2</code> (Server Room &amp; Transit Links):</strong></li>
+<p>```text</p>
+<p>enable</p>
+<p>configure terminal</p>
+<p>hostname R2</p>
+<p>interface FastEthernet0/0</p>
+<p>ip address 192.168.15.250 255.255.255.252</p>
+<p>no shutdown</p>
+<p>exit</p>
+<p>interface FastEthernet0/1</p>
+<p>ip address 192.168.15.253 255.255.255.252</p>
+<p>no shutdown</p>
+<p>exit</p>
+<p>interface FastEthernet1/0</p>
+<p>ip address 192.168.15.241 255.255.255.248</p>
+<p>no shutdown</p>
+<p>exit</p>
+<p>end</p>
+<p>```</p>
+</ul>
+<ul>
+<li><strong>Tr&#234;n Router <code>R3</code> (Branch Office — Marketing &amp; HR):</strong></li>
+<p>```text</p>
+<p>enable</p>
+<p>configure terminal</p>
+<p>hostname R3</p>
+<p>interface FastEthernet0/0</p>
+<p>ip address 192.168.15.129 255.255.255.192</p>
+<p>no shutdown</p>
+<p>exit</p>
+<p>interface FastEthernet1/0</p>
+<p>ip address 192.168.15.225 255.255.255.240</p>
+<p>no shutdown</p>
+<p>exit</p>
+<p>interface FastEthernet0/1</p>
+<p>ip address 192.168.15.254 255.255.255.252</p>
+<p>no shutdown</p>
+<p>exit</p>
+<p>end</p>
+<p>```</p>
+</ul>
+<ul>
+<li><strong>Tr&#234;n 5 Switch (<code>SW1</code>, <code>SW2</code>, <code>SW3</code>, <code>SW4</code>, <code>SW5</code>):</strong> Giữ cấu h&#236;nh chuyển mạch tầng 2 mặc định v&#224; chỉ đặt hostname tương ứng:</li>
+<p>```text</p>
+<p>enable</p>
+<p>configure terminal</p>
+<p>hostname SW1</p>
+<p>end</p>
+<p>```</p>
+<p><em>(Thực hiện tương tự cho <code>SW2</code>, <code>SW3</code>, <code>SW4</code>, <code>SW5</code>).</em></p>
+</ul>
+<h3>2. Cấu h&#236;nh địa chỉ IP tĩnh cho 2 Server v&#224; IP tĩnh tạm thời cho 6 PC (khi kiểm thử định tuyến):</h3>
+<ul>
+<li><strong><code>DHCP-DNS</code> Server:</strong> IP <code>192.168.15.242</code> (<code>network + 2</code>), Mask <code>255.255.255.248</code>, Default Gateway <code>192.168.15.241</code>, DNS Server <code>192.168.15.242</code>.</li>
+<li><strong><code>WEB</code> Server:</strong> IP <code>192.168.15.243</code> (<code>network + 3</code>), Mask <code>255.255.255.248</code>, Default Gateway <code>192.168.15.241</code>, DNS Server <code>192.168.15.242</code>.</li>
+<li><strong>6 m&#225;y PC (giai đoạn kiểm thử Requirement 2):</strong> G&#225;n tạm IP tĩnh theo quy tắc <code>network + 10</code> v&#224; <code>network + 11</code> (<code>PC-S1</code>: <code>192.168.15.10</code>, <code>PC-S2</code>: <code>192.168.15.11</code>, <code>PC-IT1</code>: <code>192.168.15.202</code>, <code>PC-M1</code>: <code>192.168.15.138</code>, <code>PC-M2</code>: <code>192.168.15.139</code>, <code>PC-HR1</code>: <code>192.168.15.234</code>) c&#249;ng Subnet Mask v&#224; Default Gateway của từng LAN.</li>
+</ul>
+<h3>3. Kết quả kiểm tra <code>show ip interface brief</code> tr&#234;n cả 3 Router (9/9 cổng đều đ&#250;ng IP v&#224; <code>up/up</code>):</h3>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R1_interface.png" alt="Trạng th&#225;i cổng show ip interface brief tr&#234;n R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\R1_interface.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 8.</b> Trạng th&#225;i cổng show ip interface brief tr&#234;n R1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R2_interface.png" alt="Trạng th&#225;i cổng show ip interface brief tr&#234;n R2" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\R2_interface.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 9.</b> Trạng th&#225;i cổng show ip interface brief tr&#234;n R2</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R3_interface.png" alt="Trạng th&#225;i cổng show ip interface brief tr&#234;n R3" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\R3_interface.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 10.</b> Trạng th&#225;i cổng show ip interface brief tr&#234;n R3</figcaption>
+</figure>
+<hr class="section-sep">
+<h2>2.2. Requirement 2: Định tuyến tĩnh (Static Routing) v&#224; Kiểm thử kết nối</h2>
+<h3>1. C&#225;c lệnh định tuyến tĩnh đ&#227; cấu h&#236;nh (kh&#244;ng d&#249;ng default route, kh&#244;ng d&#249;ng RIP/OSPF):</h3>
+<ul>
+<li><strong>Tr&#234;n <code>R1</code> (4 tuyến tĩnh qua next-hop <code>192.168.15.250</code>):</strong></li>
+<p>```text</p>
+<p>configure terminal</p>
+<p>ip route 192.168.15.128 255.255.255.192 192.168.15.250</p>
+<p>ip route 192.168.15.224 255.255.255.240 192.168.15.250</p>
+<p>ip route 192.168.15.240 255.255.255.248 192.168.15.250</p>
+<p>ip route 192.168.15.252 255.255.255.252 192.168.15.250</p>
+<p>end</p>
+<p>```</p>
+<li><strong>Tr&#234;n <code>R2</code> (2 tuyến tĩnh qua <code>192.168.15.249</code> v&#224; 2 tuyến tĩnh qua <code>192.168.15.254</code>):</strong></li>
+<p>```text</p>
+<p>configure terminal</p>
+<p>ip route 192.168.15.0   255.255.255.128 192.168.15.249</p>
+<p>ip route 192.168.15.192 255.255.255.224 192.168.15.249</p>
+<p>ip route 192.168.15.128 255.255.255.192 192.168.15.254</p>
+<p>ip route 192.168.15.224 255.255.255.240 192.168.15.254</p>
+<p>end</p>
+<p>```</p>
+<li><strong>Tr&#234;n <code>R3</code> (4 tuyến tĩnh qua next-hop <code>192.168.15.253</code>):</strong></li>
+<p>```text</p>
+<p>configure terminal</p>
+<p>ip route 192.168.15.0   255.255.255.128 192.168.15.253</p>
+<p>ip route 192.168.15.192 255.255.255.224 192.168.15.253</p>
+<p>ip route 192.168.15.240 255.255.255.248 192.168.15.253</p>
+<p>ip route 192.168.15.248 255.255.255.252 192.168.15.253</p>
+<p>end</p>
+<p>```</p>
+</ul>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R1_config_route.png" alt="Kiểm tra c&#225;c lệnh ip route trong running-config của R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\R1_config_route.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 11.</b> Kiểm tra c&#225;c lệnh ip route trong running-config của R1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R2_config_route.png" alt="Kiểm tra c&#225;c lệnh ip route trong running-config của R2" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\R2_config_route.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 12.</b> Kiểm tra c&#225;c lệnh ip route trong running-config của R2</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R3_config_route.png" alt="Kiểm tra c&#225;c lệnh ip route trong running-config của R3" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\R3_config_route.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 13.</b> Kiểm tra c&#225;c lệnh ip route trong running-config của R3</figcaption>
+</figure>
+<h3>2. Bảng định tuyến <code>show ip route</code> tr&#234;n cả 3 Router (hội tụ đủ 7/7 subnet tr&#234;n mỗi router: <code>3 C</code> + <code>4 S</code>):</h3>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R1_route.png" alt="Bảng định tuyến show ip route tr&#234;n R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\R1_route.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 14.</b> Bảng định tuyến show ip route tr&#234;n R1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R2_route.png" alt="Bảng định tuyến show ip route tr&#234;n R2" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\R2_route.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 15.</b> Bảng định tuyến show ip route tr&#234;n R2</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R3_route.png" alt="Bảng định tuyến show ip route tr&#234;n R3" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\R3_route.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 16.</b> Bảng định tuyến show ip route tr&#234;n R3</figcaption>
+</figure>
+<h3>3. Bảng kết quả kiểm thử <code>ping</code> hội tụ to&#224;n mạng:</h3>
+<table class="report-table"><thead><tr>
+<th>Ping from \ to</th>
+<th>PC-S2</th>
+<th>PC-IT1</th>
+<th>PC-M1</th>
+<th>PC-HR1</th>
+<th>DHCP-DNS</th>
+<th>WEB</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>PC-S1</strong></td>
+<td>OK</td>
+<td>OK</td>
+<td>OK</td>
+<td>OK</td>
+<td>OK</td>
+<td>OK</td>
+</tr>
+<tr>
+<td><strong>PC-IT1</strong></td>
+<td>—</td>
+<td>—</td>
+<td>OK</td>
+<td>OK</td>
+<td>OK</td>
+<td>OK</td>
+</tr>
+<tr>
+<td><strong>PC-M2</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>OK</td>
+<td>OK</td>
+<td>OK</td>
+</tr>
+<tr>
+<td><strong>PC-HR1</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>OK</td>
+<td>OK</td>
+</tr>
+</tbody></table>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Ping_Static_PC-S1.png" alt="Minh chứng kết quả ping th&#224;nh c&#244;ng từ PC-S1 tới nh&#225;nh xa v&#224; hai Server" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Ping_Static_PC-S1.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 17.</b> Minh chứng kết quả ping th&#224;nh c&#244;ng từ PC-S1 tới nh&#225;nh xa v&#224; hai Server</figcaption>
+</figure>
+<hr class="section-sep">
+<h2>2.3. Requirement 3: Cấu h&#236;nh dịch vụ DHCP (qua Relay Agent), DNS v&#224; Web</h2>
+<h3>1. Cấu h&#236;nh 4 DHCP Pool tr&#234;n m&#225;y chủ <code>DHCP-DNS</code> (<code>192.168.15.242</code>):</h3>
+<p>Mỗi pool bắt đầu cấp từ <code>network + 2</code> (ngay sau địa chỉ gateway) với số lượng người d&#249;ng tối đa bằng đ&#250;ng nhu cầu host của LAN đ&#243;:</p>
+<table class="report-table"><thead><tr>
+<th>Pool Name</th>
+<th>Default Gateway</th>
+<th>DNS Server</th>
+<th>Start IP Address</th>
+<th>Subnet Mask</th>
+<th>Maximum Users</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Sales</strong></td>
+<td><code>192.168.15.1</code></td>
+<td><code>192.168.15.242</code></td>
+<td><code>192.168.15.2</code></td>
+<td><code>255.255.255.128</code></td>
+<td><code>100</code></td>
+</tr>
+<tr>
+<td><strong>Marketing</strong></td>
+<td><code>192.168.15.129</code></td>
+<td><code>192.168.15.242</code></td>
+<td><code>192.168.15.130</code></td>
+<td><code>255.255.255.192</code></td>
+<td><code>50</code></td>
+</tr>
+<tr>
+<td><strong>IT</strong></td>
+<td><code>192.168.15.193</code></td>
+<td><code>192.168.15.242</code></td>
+<td><code>192.168.15.194</code></td>
+<td><code>255.255.255.224</code></td>
+<td><code>25</code></td>
+</tr>
+<tr>
+<td><strong>HR</strong></td>
+<td><code>192.168.15.225</code></td>
+<td><code>192.168.15.242</code></td>
+<td><code>192.168.15.226</code></td>
+<td><code>255.255.255.240</code></td>
+<td><code>12</code></td>
+</tr>
+</tbody></table>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/DHCP_pool.png" alt="Cấu h&#236;nh 4 DHCP Pool tr&#234;n server DHCP-DNS" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\DHCP_pool.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 18.</b> Cấu h&#236;nh 4 DHCP Pool tr&#234;n server DHCP-DNS</figcaption>
+</figure>
+<h3>2. Cấu h&#236;nh DHCP Relay Agent (<code>ip helper-address</code>) tr&#234;n 4 cổng LAN của <code>R1</code> v&#224; <code>R3</code>:</h3>
+<p>V&#236; g&#243;i tin <code>DHCP Discover</code> l&#224; quảng b&#225; (<code>255.255.255.255</code>) kh&#244;ng đi qua router, nh&#243;m cấu h&#236;nh <code>ip helper-address 192.168.15.242</code> tr&#234;n cả 4 cổng router nối v&#224;o c&#225;c LAN c&#243; PC (<code>R1 Fa0/0</code>, <code>R1 Fa1/0</code>, <code>R3 Fa0/0</code>, <code>R3 Fa1/0</code>):</p>
+<pre class="cli-block"><code>
+configure terminal
+interface FastEthernet0/0
+ ip helper-address 192.168.15.242
+exit
+interface FastEthernet1/0
+ ip helper-address 192.168.15.242
+exit
+end
+</code></pre>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R1_helper.png" alt="X&#225;c nhận cấu h&#236;nh ip helper-address tr&#234;n 2 cổng LAN của R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\R1_helper.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 19.</b> X&#225;c nhận cấu h&#236;nh ip helper-address tr&#234;n 2 cổng LAN của R1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/R3_helper.png" alt="X&#225;c nhận cấu h&#236;nh ip helper-address tr&#234;n 2 cổng LAN của R3" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\R3_helper.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 20.</b> X&#225;c nhận cấu h&#236;nh ip helper-address tr&#234;n 2 cổng LAN của R3</figcaption>
+</figure>
+<h3>3. Bảng địa chỉ IP thực tế 6 m&#225;y PC nhận từ DHCP Server:</h3>
+<table class="report-table"><thead><tr>
+<th>M&#225;y PC</th>
+<th>Mạng LAN</th>
+<th>IP nhận từ DHCP</th>
+<th>Subnet Mask</th>
+<th>Default Gateway</th>
+<th>DNS Server</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>PC-S1</strong></td>
+<td>Sales</td>
+<td><code>192.168.15.2</code></td>
+<td><code>255.255.255.128</code></td>
+<td><code>192.168.15.1</code></td>
+<td><code>192.168.15.242</code></td>
+</tr>
+<tr>
+<td><strong>PC-S2</strong></td>
+<td>Sales</td>
+<td><code>192.168.15.3</code></td>
+<td><code>255.255.255.128</code></td>
+<td><code>192.168.15.1</code></td>
+<td><code>192.168.15.242</code></td>
+</tr>
+<tr>
+<td><strong>PC-IT1</strong></td>
+<td>IT</td>
+<td><code>192.168.15.194</code></td>
+<td><code>255.255.255.224</code></td>
+<td><code>192.168.15.193</code></td>
+<td><code>192.168.15.242</code></td>
+</tr>
+<tr>
+<td><strong>PC-M1</strong></td>
+<td>Marketing</td>
+<td><code>192.168.15.130</code></td>
+<td><code>255.255.255.192</code></td>
+<td><code>192.168.15.129</code></td>
+<td><code>192.168.15.242</code></td>
+</tr>
+<tr>
+<td><strong>PC-M2</strong></td>
+<td>Marketing</td>
+<td><code>192.168.15.131</code></td>
+<td><code>255.255.255.192</code></td>
+<td><code>192.168.15.129</code></td>
+<td><code>192.168.15.242</code></td>
+</tr>
+<tr>
+<td><strong>PC-HR1</strong></td>
+<td>HR</td>
+<td><code>192.168.15.226</code></td>
+<td><code>255.255.255.240</code></td>
+<td><code>192.168.15.225</code></td>
+<td><code>192.168.15.242</code></td>
+</tr>
+</tbody></table>
+<h3>4. Cấu h&#236;nh DNS v&#224; Web Server &amp; Kiểm thử tr&#234;n cả 4 mạng LAN:</h3>
+<ul>
+<li><strong>DNS (<code>DHCP-DNS</code> <code>192.168.15.242</code>):</strong> Bật dịch vụ DNS (tắt HTTP tr&#234;n m&#225;y n&#224;y), th&#234;m bản ghi <strong>A Record</strong> <code>www.nhom15.lab</code> → <code>192.168.15.243</code>.</li>
+<li><strong>Web (<code>WEB</code> <code>192.168.15.243</code>):</strong> Chỉ bật dịch vụ HTTP, bi&#234;n tập <code>index.html</code> hiển thị bảng th&#244;ng tin 3 th&#224;nh vi&#234;n (<code>25120267</code> Văn Th&#224;nh Ph&#225;t <code>34%</code>, <code>25120258</code> Ma Thị Ngọc Diễm <code>33%</code>, <code>25120270</code> Huỳnh Thị Ngọc Quy&#234;n <code>33%</code>, tổng cộng <code>100%</code>).</li>
+</ul>
+<h4>a) Kiểm thử dịch vụ tại LAN Sales (<code>PC-S1</code>):</h4>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-S1_ipconfig.png" alt="Kiểm thử DHCP ipconfig /all tr&#234;n PC-S1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-S1_ipconfig.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 21.</b> Kiểm thử DHCP ipconfig /all tr&#234;n PC-S1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-S1_nslookup.png" alt="Kiểm thử DNS nslookup www.nhom15.lab tr&#234;n PC-S1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-S1_nslookup.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 22.</b> Kiểm thử DNS nslookup www.nhom15.lab tr&#234;n PC-S1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-S1_browser.png" alt="Kiểm thử Web Browser http://www.nhom15.lab tr&#234;n PC-S1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-S1_browser.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 23.</b> Kiểm thử Web Browser http://www.nhom15.lab tr&#234;n PC-S1</figcaption>
+</figure>
+<h4>b) Kiểm thử dịch vụ tại LAN IT (<code>PC-IT1</code>):</h4>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-IT1_ipconfig.png" alt="Kiểm thử DHCP ipconfig /all tr&#234;n PC-IT1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-IT1_ipconfig.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 24.</b> Kiểm thử DHCP ipconfig /all tr&#234;n PC-IT1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-IT1_nslookup.png" alt="Kiểm thử DNS nslookup www.nhom15.lab tr&#234;n PC-IT1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-IT1_nslookup.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 25.</b> Kiểm thử DNS nslookup www.nhom15.lab tr&#234;n PC-IT1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-IT1_browser.png" alt="Kiểm thử Web Browser http://www.nhom15.lab tr&#234;n PC-IT1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-IT1_browser.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 26.</b> Kiểm thử Web Browser http://www.nhom15.lab tr&#234;n PC-IT1</figcaption>
+</figure>
+<h4>c) Kiểm thử dịch vụ tại LAN Marketing (<code>PC-M1</code>):</h4>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-M1_ipconfig.png" alt="Kiểm thử DHCP ipconfig /all tr&#234;n PC-M1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-M1_ipconfig.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 27.</b> Kiểm thử DHCP ipconfig /all tr&#234;n PC-M1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-M1_nslookup.png" alt="Kiểm thử DNS nslookup www.nhom15.lab tr&#234;n PC-M1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-M1_nslookup.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 28.</b> Kiểm thử DNS nslookup www.nhom15.lab tr&#234;n PC-M1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-M1_browser.png" alt="Kiểm thử Web Browser http://www.nhom15.lab tr&#234;n PC-M1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-M1_browser.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 29.</b> Kiểm thử Web Browser http://www.nhom15.lab tr&#234;n PC-M1</figcaption>
+</figure>
+<h4>d) Kiểm thử dịch vụ tại LAN HR (<code>PC-HR1</code>):</h4>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-HR1_ipconfig.png" alt="Kiểm thử DHCP ipconfig /all tr&#234;n PC-HR1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-HR1_ipconfig.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 30.</b> Kiểm thử DHCP ipconfig /all tr&#234;n PC-HR1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-HR1_nslookup.png" alt="Kiểm thử DNS nslookup www.nhom15.lab tr&#234;n PC-HR1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-HR1_nslookup.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 31.</b> Kiểm thử DNS nslookup www.nhom15.lab tr&#234;n PC-HR1</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Web_PC-HR1_browser.png" alt="Kiểm thử Web Browser http://www.nhom15.lab tr&#234;n PC-HR1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Web_PC-HR1_browser.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 32.</b> Kiểm thử Web Browser http://www.nhom15.lab tr&#234;n PC-HR1</figcaption>
+</figure>
+<hr class="section-sep">
+<h2>2.4. Trả lời 5 c&#226;u hỏi Part 02</h2>
+<h3>C&#226;u 01 &#183; Số lượng static route v&#224; vai tr&#242; tuyến tới li&#234;n kết <code>R2–R3</code></h3>
+<ul>
+<li><strong>Số tuyến tĩnh (<code>S</code>) tr&#234;n mỗi router để mạng hội tụ:</strong></li>
+<p>To&#224;n mạng c&#243; <strong>7 subnet</strong>, trong đ&#243; mỗi router kết nối trực tiếp với <strong>3 subnet (<code>C</code>)</strong>, n&#234;n mỗi router cần cấu h&#236;nh ch&#237;nh x&#225;c <strong>4 tuyến tĩnh (<code>S</code>)</strong> cho 4 subnet ở xa (tổng cộng <strong>12 tuyến tĩnh</strong> tr&#234;n cả 3 router):</p>
+<li><strong>R1:</strong> 4 tuyến <code>S</code> (tới <code>192.168.15.128/26</code>, <code>192.168.15.224/28</code>, <code>192.168.15.240/29</code>, <code>192.168.15.252/30</code> qua next-hop <code>192.168.15.250</code>).</li>
+<li><strong>R2:</strong> 4 tuyến <code>S</code> (tới <code>192.168.15.0/25</code> v&#224; <code>192.168.15.192/27</code> qua <code>192.168.15.249</code>; tới <code>192.168.15.128/26</code> v&#224; <code>192.168.15.224/28</code> qua <code>192.168.15.254</code>).</li>
+<li><strong>R3:</strong> 4 tuyến <code>S</code> (tới <code>192.168.15.0/25</code>, <code>192.168.15.192/27</code>, <code>192.168.15.240/29</code>, <code>192.168.15.248/30</code> qua next-hop <code>192.168.15.253</code>).</li>
+<li><strong>Thử nghiệm x&#243;a route tới <code>192.168.15.252/30</code> tr&#234;n <code>R1</code> (<code>no ip route 192.168.15.252 255.255.255.252 192.168.15.250</code>) v&#224; <code>ping 192.168.15.254</code> từ <code>PC-S1</code>:</strong></li>
+<li><strong>Trước khi x&#243;a:</strong> Ping <code>192.168.15.254</code> th&#224;nh c&#244;ng (<code>Reply from 192.168.15.254...</code>).</li>
+<li><strong>Sau khi x&#243;a:</strong> Ping thất bại (<code>Destination host unreachable</code> từ <code>192.168.15.1</code>).</li>
+<li><strong>Giải th&#237;ch:</strong> D&#249; tr&#234;n li&#234;n kết <code>R2–R3</code> (<code>192.168.15.252/30</code>) kh&#244;ng c&#243; m&#225;y PC người d&#249;ng n&#224;o, c&#225;c cổng <code>R2 Fa0/1</code> (<code>.253</code>) v&#224; <code>R3 Fa0/1</code> (<code>.254</code>) vẫn l&#224; c&#225;c giao diện IP cần quản trị, gi&#225;m s&#225;t (<code>ping</code>, <code>traceroute</code>, <code>SSH/SNMP</code>) v&#224; l&#224; nguồn ph&#225;t c&#225;c bản tin điều khiển ICMP (như <code>ICMP Time Exceeded</code> khi chạy <code>tracert</code>). Nếu thiếu tuyến tới <code>192.168.15.252/30</code>, <code>R1</code> (kh&#244;ng d&#249;ng default route) sẽ kh&#244;ng c&#243; mục khớp trong bảng định tuyến v&#224; hủy mọi g&#243;i tin gửi tới <code>.253</code> hoặc <code>.254</code>.</li>
+</ul>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Cau1_Ping_Truoc_Sau.png" alt="Minh chứng C&#226;u 01 — Ping 192.168.15.254 từ PC-S1 trước v&#224; sau khi x&#243;a route tr&#234;n R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Cau1_Ping_Truoc_Sau.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 33.</b> Minh chứng C&#226;u 01 — Ping 192.168.15.254 từ PC-S1 trước v&#224; sau khi x&#243;a route tr&#234;n R1</figcaption>
+</figure>
+<hr class="section-sep">
+<h3>C&#226;u 02 &#183; Quy tắc Longest Prefix Match khi gộp tuyến tr&#234;n <code>R2</code></h3>
+<ul>
+<li><strong>Thao t&#225;c thử nghiệm tr&#234;n bản sao của <code>R2</code>:</strong></li>
+<p>```text</p>
+<p>no ip route 192.168.15.0 255.255.255.128 192.168.15.249</p>
+<p>no ip route 192.168.15.192 255.255.255.224 192.168.15.249</p>
+<p>ip route 192.168.15.0 255.255.255.0 192.168.15.249</p>
+<p>```</p>
+<li><strong>Kết quả &amp; Giải th&#237;ch theo quy tắc Longest Prefix Match:</strong></li>
+<li><strong>Mạng vẫn hoạt động Đ&#218;NG cho c&#225;c g&#243;i đi Sales, IT, Marketing v&#224; HR.</strong></li>
+<li><strong>Với g&#243;i tin đi tới Sales (<code>192.168.15.0/25</code>) hoặc IT (<code>192.168.15.192/27</code>):</strong> Tr&#234;n <code>R2</code> chỉ khớp duy nhất với tuyến tổng hợp <strong><code>192.168.15.0/24</code></strong> n&#234;n được chuyển sang <strong><code>R1</code> (<code>192.168.15.249</code>)</strong> tới đ&#250;ng đ&#237;ch.</li>
+<li><strong>Với g&#243;i tin đi tới Marketing (<code>192.168.15.128/26</code>) hoặc HR (<code>192.168.15.224/28</code>):</strong> Địa chỉ đ&#237;ch vừa khớp với tuyến tổng hợp <code>192.168.15.0/24</code> (next-hop <code>R1</code> <code>.249</code>), vừa khớp với tuyến cụ thể <code>192.168.15.128/26</code> hoặc <code>192.168.15.224/28</code> (next-hop <code>R3</code> <code>.254</code>). Theo quy tắc <strong>Longest Prefix Match</strong>, router lu&#244;n chọn mục c&#243; độ d&#224;i tiền tố d&#224;i nhất (<strong><code>26 &gt; 24</code></strong> v&#224; <strong><code>28 &gt; 24</code></strong>), do đ&#243; g&#243;i tin tới Marketing v&#224; HR <strong>vẫn đi theo tuyến <code>/26</code>, <code>/28</code> qua <code>R3</code> (<code>192.168.15.254</code>)</strong> chứ kh&#244;ng bị chuyển nhầm sang <code>R1</code>.</li>
+</ul>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Cau2_R2_Route_24.png" alt="Minh chứng C&#226;u 02 — Bảng định tuyến R2 khi thay bằng tuyến /24" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Cau2_R2_Route_24.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 34.</b> Minh chứng C&#226;u 02 — Bảng định tuyến R2 khi thay bằng tuyến /24</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Cau2_Tracert_Marketing.png" alt="Minh chứng C&#226;u 02 — Đường đi tracert tới Marketing vẫn qua R3 (192.168.15.254)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Cau2_Tracert_Marketing.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 35.</b> Minh chứng C&#226;u 02 — Đường đi tracert tới Marketing vẫn qua R3 (192.168.15.254)</figcaption>
+</figure>
+<hr class="section-sep">
+<h3>C&#226;u 03 &#183; G&#225;n hai cổng của c&#249;ng một Router v&#224;o c&#249;ng một Subnet</h3>
+<ul>
+<li><strong>Thao t&#225;c thử nghiệm tr&#234;n <code>R1</code>:</strong> Khi <code>FastEthernet0/0</code> đang d&#249;ng <code>192.168.15.1/25</code>, thử g&#225;n <code>ip address 192.168.15.2 255.255.255.128</code> cho cổng <code>FastEthernet1/0</code>.</li>
+<li><strong>Th&#244;ng b&#225;o của Router (Cisco IOS):</strong></li>
+<p>```text</p>
+<p>% 192.168.15.0 overlaps with FastEthernet0/0</p>
+<p>```</p>
+<li><strong>Giải th&#237;ch v&#236; sao hai cổng của c&#249;ng một router phải thuộc hai subnet kh&#225;c nhau:</strong></li>
+<p>Chức năng cốt l&#245;i của router ở tầng mạng (Layer 3) l&#224; định tuyến g&#243;i tin <strong>giữa c&#225;c mạng con (subnets) kh&#225;c nhau</strong>, trong đ&#243; mỗi cổng vật l&#253; của router x&#225;c lập một miền quảng b&#225; ri&#234;ng tương ứng với một mục mạng kết nối trực tiếp (<code>C</code>) duy nhất trong bảng định tuyến. Nếu hai cổng c&#249;ng thuộc một dải subnet <code>192.168.15.0/25</code>, bảng định tuyến sẽ bị mơ hồ (ambiguous routing) kh&#244;ng thể quyết định phải đẩy g&#243;i tin c&#243; đ&#237;ch thuộc <code>192.168.15.0/25</code> ra cổng <code>Fa0/0</code> hay <code>Fa1/0</code>.</p>
+</ul>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Cau3_R1_Overlap.png" alt="Minh chứng C&#226;u 03 — Th&#244;ng b&#225;o lỗi overlaps with FastEthernet0/0 tr&#234;n R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Cau3_R1_Overlap.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 36.</b> Minh chứng C&#226;u 03 — Th&#244;ng b&#225;o lỗi overlaps with FastEthernet0/0 tr&#234;n R1</figcaption>
+</figure>
+<hr class="section-sep">
+<h3>C&#226;u 04 &#183; Biến đổi bản tin <code>DHCP Discover</code> trước v&#224; sau khi đi qua Relay Agent <code>R1</code></h3>
+<ul>
+<li><strong>Sự thay đổi của 3 trường khi qua <code>R1</code> (quan s&#225;t từ <code>PC-S1</code> tại LAN Sales):</strong></li>
+<li><strong>Trước khi v&#224;o <code>R1</code> (<code>Inbound PDU Details</code> tại <code>R1</code>):</strong></li>
+<li><code>Source IP</code>: <strong><code>0.0.0.0</code></strong> (PC chưa được cấp địa chỉ IP).</li>
+<li><code>Destination IP</code>: <strong><code>255.255.255.255</code></strong> (g&#243;i quảng b&#225; nội bộ LAN).</li>
+<li><code>Relay Agent IP (giaddr)</code>: <strong><code>0.0.0.0</code></strong>.</li>
+<li><strong>Sau khi ra khỏi <code>R1</code> (<code>Outbound PDU Details</code> tại <code>R1</code> hướng về server):</strong></li>
+<li><code>Source IP</code>: IP cổng của <code>R1</code> gửi g&#243;i unicast tới server (<code>192.168.15.249</code> hoặc <code>192.168.15.1</code> theo PDU thực tế).</li>
+<li><code>Destination IP</code>: <strong><code>192.168.15.242</code></strong> (đổi th&#224;nh g&#243;i unicast gửi thẳng tới <code>DHCP-DNS</code> nhờ <code>ip helper-address</code>).</li>
+<li><code>Relay Agent IP (giaddr)</code>: <strong><code>192.168.15.1</code></strong> (<code>R1</code> ghi địa chỉ IP của cổng nhận g&#243;i Discover l&#224; <code>Fa0/0</code> v&#224;o trường <code>giaddr</code>).</li>
+<li><strong>C&#225;ch DHCP Server chọn đ&#250;ng Pool:</strong> Khi nhận bản tin unicast, <code>DHCP-DNS</code> đọc trường <strong><code>giaddr = 192.168.15.1</code></strong>, đối chiếu thấy khớp với subnet <code>192.168.15.0/25</code> (Default Gateway <code>192.168.15.1</code> của pool <strong>Sales</strong>), từ đ&#243; chọn ch&#237;nh x&#225;c <strong>Sales pool</strong> để cấp địa chỉ <code>192.168.15.2/25</code> cho client.</li>
+</ul>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Cau4_DHCP_Truoc_R1.png" alt="Minh chứng C&#226;u 04 — G&#243;i DHCP Discover trước khi v&#224;o R1 (Inbound)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Cau4_DHCP_Truoc_R1.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 37.</b> Minh chứng C&#226;u 04 — G&#243;i DHCP Discover trước khi v&#224;o R1 (Inbound)</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Cau4_DHCP_Sau_R1.png" alt="Minh chứng C&#226;u 04 — G&#243;i DHCP Discover sau khi qua R1 (Outbound, giaddr = 192.168.15.1)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Cau4_DHCP_Sau_R1.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 38.</b> Minh chứng C&#226;u 04 — G&#243;i DHCP Discover sau khi qua R1 (Outbound, giaddr = 192.168.15.1)</figcaption>
+</figure>
+<hr class="section-sep">
+<h3>C&#226;u 05 &#183; Tr&#236;nh tự c&#225;c giao thức, tầng v&#224; số hiệu cổng khi PC mở <code>http://www.nhom15.lab</code></h3>
+<p>Khi một PC (chưa c&#243; cache DNS) mở tr&#236;nh duyệt truy cập <code>http://www.nhom15.lab</code>, c&#225;c giao thức diễn ra theo đ&#250;ng tr&#236;nh tự sau (Kurose &amp; Ross Ch. 2 &amp; Ch. 3):</p>
+<table class="report-table"><thead><tr>
+<th>Thứ tự</th>
+<th>Giao thức &amp; Diễn biến</th>
+<th>Tầng (TCP/IP – Kurose)</th>
+<th>Giao thức vận chuyển &amp; Cổng (Port)</th>
+</tr></thead><tbody>
+<tr>
+<td><em>(0)</em></td>
+<td><strong>ARP</strong> <em>(nếu bảng ARP chưa c&#243; MAC của Default Gateway)</em>: PC hỏi ARP Request lấy MAC của Gateway để gửi g&#243;i IP ra ngo&#224;i LAN.</td>
+<td>Link Layer (li&#234;n kết tầng 2/3)</td>
+<td>Khung Ethernet trực tiếp (<code>EtherType 0x0806</code>), kh&#244;ng d&#249;ng port</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>DNS Query &amp; DNS Response:</strong> PC gửi truy vấn hỏi bản ghi <code>A</code> của <code>www.nhom15.lab</code> tới <code>192.168.15.242</code> v&#224; nhận lại IP <code>192.168.15.243</code>.</td>
+<td><strong>Application Layer</strong> (sử dụng dịch vụ <strong>Transport Layer</strong>)</td>
+<td><strong>UDP</strong>, cổng đ&#237;ch <strong><code>53</code></strong> (cổng nguồn ngẫu nhi&#234;n ephemeral port)</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong>TCP 3-Way Handshake:</strong> PC thiết lập kết nối tin cậy với Web Server <code>192.168.15.243</code> qua 3 bước <code>SYN</code> → <code>SYN, ACK</code> → <code>ACK</code>.</td>
+<td><strong>Transport Layer</strong></td>
+<td><strong>TCP</strong>, cổng đ&#237;ch <strong><code>80</code></strong></td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>HTTP Request &amp; HTTP Response:</strong> PC gửi y&#234;u cầu <code>GET / HTTP/1.1</code> v&#224; Web Server trả về <code>HTTP/1.1 200 OK</code> k&#232;m m&#227; HTML bảng th&#224;nh vi&#234;n; sau đ&#243; đ&#243;ng kết nối TCP (<code>FIN/ACK</code>).</td>
+<td><strong>Application Layer</strong> (chạy tr&#234;n kết nối <strong>Transport Layer</strong> vừa mở)</td>
+<td><strong>TCP</strong>, cổng đ&#237;ch <strong><code>80</code></strong></td>
+</tr>
+</tbody></table>
+<figure class="report-fig">
+  <img src="02_TV2_Dinh_tuyen_Dich_vu/hinh%20anh/Cau5_Web_EventList.png" alt="Minh chứng C&#226;u 05 — Chuỗi sự kiện DNS → TCP → HTTP trong Simulation mode" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>02_TV2_Dinh_tuyen_Dich_vu\hinh anh\Cau5_Web_EventList.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 39.</b> Minh chứng C&#226;u 05 — Chuỗi sự kiện DNS → TCP → HTTP trong Simulation mode</figcaption>
+</figure>
+<hr class="section-sep">
+<h1 class="part-heading">PART 3: QUAN S&#193;T ĐỊA CHỈ IP, MAC V&#192; TTL KHI G&#211;I TIN ĐI QUA C&#193;C SUBNET</h1>
+<p><strong>Nh&#243;m 15 (<code>XX = 7 + 8 + 0 = 15</code>)</strong> &#183; Address Block: <code>192.168.15.0/24</code> &#183; Thực hiện: Huỳnh Thị Ngọc Quy&#234;n (<code>25120270</code>)</p>
+<hr class="section-sep">
+<h2>3.1. Chuẩn bị &amp; Bảng địa chỉ IP / MAC thực tế của thiết bị</h2>
+<p>Sau khi ho&#224;n th&#224;nh Part 2 (6 m&#225;y PC đ&#227; nhận địa chỉ IP động từ DHCP-DNS Server <code>192.168.15.242</code>), trước mỗi kịch bản khảo s&#225;t nh&#243;m thực hiện l&#224;m sạch bộ nhớ đệm bằng c&#225;c lệnh:</p>
+<ul>
+<li>Tr&#234;n c&#225;c m&#225;y PC: <code>arp -d</code> (kiểm tra lại qua <code>arp -a</code> b&#225;o <code>No ARP Entries Found</code>).</li>
+<li>Tr&#234;n 3 Router (<code>R1</code>, <code>R2</code>, <code>R3</code>): <code>clear arp-cache</code>.</li>
+<li>Tr&#234;n 5 Switch (<code>SW1</code>–<code>SW5</code>): <code>clear mac address-table dynamic</code>.</li>
+<li>Chuyển sang chế độ <strong>Simulation</strong>, trong <strong>Edit Filters</strong> chỉ giữ hai giao thức <strong>ARP</strong> v&#224; <strong>ICMP</strong>.</li>
+</ul>
+<p>Bảng tổng hợp địa chỉ IP thực tế v&#224; địa chỉ MAC (đo bằng <code>ipconfig /all</code> tr&#234;n PC v&#224; <code>show interfaces &lt;port&gt; | include address</code> tr&#234;n Router):</p>
+<table class="report-table"><thead><tr>
+<th>Thiết bị</th>
+<th>Cổng</th>
+<th>Subnet</th>
+<th>Địa chỉ IP thực tế</th>
+<th>Địa chỉ MAC</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>PC-S1</strong></td>
+<td>Fa0</td>
+<td>Sales (<code>192.168.15.0/25</code>)</td>
+<td><code>192.168.15.2</code> (DHCP)</td>
+<td><code>000B.BE86.12A3</code></td>
+</tr>
+<tr>
+<td><strong>PC-S2</strong></td>
+<td>Fa0</td>
+<td>Sales (<code>192.168.15.0/25</code>)</td>
+<td><code>192.168.15.3</code> (DHCP)</td>
+<td><code>0040.0BE9.D614</code></td>
+</tr>
+<tr>
+<td><strong>PC-IT1</strong></td>
+<td>Fa0</td>
+<td>IT (<code>192.168.15.192/27</code>)</td>
+<td><code>192.168.15.194</code> (DHCP)</td>
+<td><code>0002.4A9D.56AA</code></td>
+</tr>
+<tr>
+<td><strong>PC-M1</strong></td>
+<td>Fa0</td>
+<td>Marketing (<code>192.168.15.128/26</code>)</td>
+<td><code>192.168.15.130</code> (DHCP)</td>
+<td><code>0030.F24E.5D9C</code></td>
+</tr>
+<tr>
+<td><strong>PC-M2</strong></td>
+<td>Fa0</td>
+<td>Marketing (<code>192.168.15.128/26</code>)</td>
+<td><code>192.168.15.131</code> (DHCP)</td>
+<td><code>0010.11EA.05D8</code></td>
+</tr>
+<tr>
+<td><strong>PC-HR1</strong></td>
+<td>Fa0</td>
+<td>HR (<code>192.168.15.224/28</code>)</td>
+<td><code>192.168.15.226</code> (DHCP)</td>
+<td><code>0060.7048.EC4A</code></td>
+</tr>
+<tr>
+<td><strong>R1</strong></td>
+<td>Fa0/0</td>
+<td>Sales (<code>192.168.15.0/25</code>)</td>
+<td><code>192.168.15.1</code></td>
+<td><code>0001.96C5.5601</code></td>
+</tr>
+<tr>
+<td><strong>R1</strong></td>
+<td>Fa0/1</td>
+<td>Link R1–R2 (<code>192.168.15.248/30</code>)</td>
+<td><code>192.168.15.249</code></td>
+<td><code>0001.96C5.5602</code></td>
+</tr>
+<tr>
+<td><strong>R1</strong></td>
+<td>Fa1/0</td>
+<td>IT (<code>192.168.15.192/27</code>)</td>
+<td><code>192.168.15.193</code></td>
+<td><code>00D0.D308.7E66</code></td>
+</tr>
+<tr>
+<td><strong>R2</strong></td>
+<td>Fa0/0</td>
+<td>Link R1–R2 (<code>192.168.15.248/30</code>)</td>
+<td><code>192.168.15.250</code></td>
+<td><code>000A.F3D7.2001</code></td>
+</tr>
+<tr>
+<td><strong>R2</strong></td>
+<td>Fa0/1</td>
+<td>Link R2–R3 (<code>192.168.15.252/30</code>)</td>
+<td><code>192.168.15.253</code></td>
+<td><code>000A.F3D7.2002</code></td>
+</tr>
+<tr>
+<td><strong>R2</strong></td>
+<td>Fa1/0</td>
+<td>Server (<code>192.168.15.240/29</code>)</td>
+<td><code>192.168.15.241</code></td>
+<td><code>0000.0CEE.81B0</code></td>
+</tr>
+<tr>
+<td><strong>R3</strong></td>
+<td>Fa0/0</td>
+<td>Marketing (<code>192.168.15.128/26</code>)</td>
+<td><code>192.168.15.129</code></td>
+<td><code>0060.3EB0.A201</code></td>
+</tr>
+<tr>
+<td><strong>R3</strong></td>
+<td>Fa0/1</td>
+<td>Link R2–R3 (<code>192.168.15.252/30</code>)</td>
+<td><code>192.168.15.254</code></td>
+<td><code>0060.3EB0.A202</code></td>
+</tr>
+<tr>
+<td><strong>R3</strong></td>
+<td>Fa1/0</td>
+<td>HR (<code>192.168.15.224/28</code>)</td>
+<td><code>192.168.15.225</code></td>
+<td><code>0002.17AD.EA29</code></td>
+</tr>
+</tbody></table>
+<hr class="section-sep">
+<h2>3.2. Kịch bản A: C&#249;ng một Subnet (<code>PC-S1</code> ping <code>PC-S2</code>)</h2>
+<p>Từ <code>PC-S1</code> (<code>192.168.15.2</code>), chạy lệnh <code>ping 192.168.15.3</code> tới <code>PC-S2</code> trong c&#249;ng LAN Sales (<code>192.168.15.0/25</code>) v&#224; theo d&#245;i từng bước qua <strong>Capture/Forward</strong>:</p>
+<table class="report-table"><thead><tr>
+<th>M&#227; đoạn</th>
+<th>Segment</th>
+<th>Source MAC</th>
+<th>Destination MAC</th>
+<th>Source IP</th>
+<th>Destination IP</th>
+<th>TTL</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>A1</strong></td>
+<td><code>PC-S1 → SW1</code></td>
+<td><code>000B.BE86.12A3</code></td>
+<td><code>0040.0BE9.D614</code></td>
+<td><code>192.168.15.2</code></td>
+<td><code>192.168.15.3</code></td>
+<td><code>128</code></td>
+</tr>
+<tr>
+<td><strong>A2</strong></td>
+<td><code>SW1 → PC-S2</code></td>
+<td><code>000B.BE86.12A3</code></td>
+<td><code>0040.0BE9.D614</code></td>
+<td><code>192.168.15.2</code></td>
+<td><code>192.168.15.3</code></td>
+<td><code>128</code></td>
+</tr>
+</tbody></table>
+<ol>
+<li><strong>Trong bản tin ARP Request, <code>PC-S1</code> hỏi địa chỉ IP n&#224;o?</strong></li>
+</ol>
+<ul>
+<li><code>PC-S1</code> gửi ARP Request (<code>OPCODE: 0x0001</code>, broadcast <code>FFFF.FFFF.FFFF</code>) hỏi trực tiếp địa chỉ IP của <strong><code>PC-S2</code> (<code>TARGET IP: 192.168.15.3</code>)</strong>, v&#236; <code>PC-S1</code> v&#224; <code>PC-S2</code> nằm trong c&#249;ng subnet <code>192.168.15.0/25</code>.</li>
+</ul>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/A_ARP_Request.png" alt="Bản tin ARP Request của PC-S1 hỏi trực tiếp TARGET IP 192.168.15.3" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\A_ARP_Request.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 40.</b> Bản tin ARP Request của PC-S1 hỏi trực tiếp TARGET IP 192.168.15.3</figcaption>
+</figure>
+<ol>
+<li><strong><code>Destination MAC</code> của khung ICMP l&#224; địa chỉ MAC của thiết bị n&#224;o?</strong></li>
+</ol>
+<ul>
+<li>Sau khi <code>PC-S2</code> phản hồi ARP Reply, khung ICMP Echo Request (<code>TYPE: 0x08</code>) được đ&#243;ng g&#243;i với <strong><code>Destination MAC = 0040.0BE9.D614</code></strong>, ch&#237;nh l&#224; địa chỉ MAC của <strong><code>PC-S2</code></strong>. Khi đi qua <code>SW1</code> (từ <code>A1</code> sang <code>A2</code>), cả 5 trường MAC, IP v&#224; <code>TTL = 128</code> đều giữ nguy&#234;n kh&#244;ng đổi.</li>
+</ul>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/A_ICMP_Details.png" alt="Chi tiết PDU g&#243;i ICMP Echo Request đến PC-S2 c&#243; DEST ADDR l&#224; MAC của PC-S2" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\A_ICMP_Details.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 41.</b> Chi tiết PDU g&#243;i ICMP Echo Request đến PC-S2 c&#243; DEST ADDR l&#224; MAC của PC-S2</figcaption>
+</figure>
+<ol>
+<li><strong>G&#243;i tin ICMP c&#243; đi qua router <code>R1</code> kh&#244;ng?</strong></li>
+</ol>
+<ul>
+<li><strong>Kh&#244;ng.</strong> Quan s&#225;t danh s&#225;ch sự kiện (<strong>Event List</strong>), g&#243;i tin <strong>ICMP</strong> (unicast) chỉ chuyển mạch trực tiếp ở tầng 2 qua <code>PC-S1 → SW1 → PC-S2</code> (v&#224; chiều về <code>PC-S2 → SW1 → PC-S1</code>), ho&#224;n to&#224;n <strong>kh&#244;ng đi qua <code>R1</code></strong>. <em>(Lưu &#253;: ri&#234;ng g&#243;i ARP Request đầu ti&#234;n l&#224; broadcast <code>FFFF.FFFF.FFFF</code> n&#234;n <code>SW1</code> c&#243; ph&#225;t tr&#224;n l&#234;n cổng <code>R1 Fa0/0</code>, nhưng <code>R1</code> thấy <code>Target IP = 192.168.15.3</code> kh&#244;ng phải IP của m&#236;nh n&#234;n loại bỏ g&#243;i ARP đ&#243;).</em></li>
+</ul>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/A_EventList.png" alt="Event List chứng minh luồng g&#243;i tin ICMP chỉ đi qua SW1 v&#224; kh&#244;ng đi qua R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\A_EventList.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 42.</b> Event List chứng minh luồng g&#243;i tin ICMP chỉ đi qua SW1 v&#224; kh&#244;ng đi qua R1</figcaption>
+</figure>
+<hr class="section-sep">
+<h2>3.3. Kịch bản B: Kh&#225;c Subnet, C&#249;ng một Router (<code>PC-S1</code> ping <code>PC-IT1</code>)</h2>
+<p>Từ <code>PC-S1</code> (<code>192.168.15.2</code>), chạy lệnh <code>ping 192.168.15.194</code> tới <code>PC-IT1</code> thuộc LAN IT (<code>192.168.15.192/27</code>). Quan s&#225;t c&#249;ng một g&#243;i ICMP Echo Request (<code>ID: 0x0013</code>, <code>TYPE: 0x08</code>) ở hai ph&#237;a cổng v&#224;o <code>Fa0/0</code> (<strong>Inbound</strong>) v&#224; cổng ra <code>Fa1/0</code> (<strong>Outbound</strong>) của router <code>R1</code>:</p>
+<table class="report-table"><thead><tr>
+<th>M&#227; đoạn</th>
+<th>Segment</th>
+<th>Source MAC</th>
+<th>Destination MAC</th>
+<th>Source IP</th>
+<th>Destination IP</th>
+<th>TTL</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>B1</strong></td>
+<td><code>PC-S1 → R1 Fa0/0</code></td>
+<td><code>000B.BE86.12A3</code></td>
+<td><code>0001.96C5.5601</code></td>
+<td><code>192.168.15.2</code></td>
+<td><code>192.168.15.194</code></td>
+<td><code>128</code></td>
+</tr>
+<tr>
+<td><strong>B2</strong></td>
+<td><code>R1 Fa1/0 → PC-IT1</code></td>
+<td><code>00D0.D308.7E66</code></td>
+<td><code>0002.4A9D.56AA</code></td>
+<td><code>192.168.15.2</code></td>
+<td><code>192.168.15.194</code></td>
+<td><code>127</code></td>
+</tr>
+</tbody></table>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/B1_R1_Inbound.png" alt="Inbound PDU Details tại R1 (đoạn B1: PC-S1 → R1 Fa0/0, TTL = 128)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\B1_R1_Inbound.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 43.</b> Inbound PDU Details tại R1 (đoạn B1: PC-S1 → R1 Fa0/0, TTL = 128)</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/B2_R1_Outbound.png" alt="Outbound PDU Details tại R1 (đoạn B2: R1 Fa1/0 → PC-IT1, TTL = 127)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\B2_R1_Outbound.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 44.</b> Outbound PDU Details tại R1 (đoạn B2: R1 Fa1/0 → PC-IT1, TTL = 127)</figcaption>
+</figure>
+<hr class="section-sep">
+<h2>3.4. Kịch bản C: Đi qua 3 Router (<code>PC-S1</code> ping <code>PC-M1</code>)</h2>
+<p>Sau khi l&#224;m sạch to&#224;n bộ bảng ARP v&#224; MAC tr&#234;n cả mạng, từ <code>PC-S1</code> (<code>192.168.15.2</code>) chạy lệnh <code>ping 192.168.15.130</code> tới <code>PC-M1</code> thuộc LAN Marketing (<code>192.168.15.128/26</code>).</p>
+<h3>Bảng c&#225;c cặp ARP Request / Reply xảy ra trong lần ping đầu ti&#234;n:</h3>
+<table class="report-table"><thead><tr>
+<th>STT</th>
+<th>Subnet quan s&#225;t</th>
+<th>Thiết bị gửi ARP Request</th>
+<th>Target IP được hỏi</th>
+<th>Thiết bị trả lời ARP Reply (MAC trả về)</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td><strong>Sales</strong> (<code>192.168.15.0/25</code>)</td>
+<td><code>PC-S1</code> (<code>192.168.15.2</code>)</td>
+<td><code>192.168.15.1</code></td>
+<td><code>R1 Fa0/0</code> (<code>0001.96C5.5601</code>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Link R1–R2</strong> (<code>192.168.15.248/30</code>)</td>
+<td><code>R1 Fa0/1</code> (<code>192.168.15.249</code>)</td>
+<td><code>192.168.15.250</code></td>
+<td><code>R2 Fa0/0</code> (<code>000A.F3D7.2001</code>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Link R2–R3</strong> (<code>192.168.15.252/30</code>)</td>
+<td><code>R2 Fa0/1</code> (<code>192.168.15.253</code>)</td>
+<td><code>192.168.15.254</code></td>
+<td><code>R3 Fa0/1</code> (<code>0060.3EB0.A202</code>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Marketing</strong> (<code>192.168.15.128/26</code>)</td>
+<td><code>R3 Fa0/0</code> (<code>192.168.15.129</code>)</td>
+<td><code>192.168.15.130</code></td>
+<td><code>PC-M1</code> (<code>0030.F24E.5D9C</code>)</td>
+</tr>
+</tbody></table>
+<h3>Bảng th&#244;ng số g&#243;i tin ICMP Echo Request qua 4 chặng (Hop Table):</h3>
+<p><em>(Ghi ch&#250;: G&#243;i Echo Request đầu ti&#234;n bị hủy tạm thời tại router trong l&#250;c chờ ph&#226;n giải ARP tr&#234;n đường đi; bảng dưới ghi nhận gi&#225; trị thực tế từ <code>PDU Details</code> của g&#243;i ICMP Echo Request <code>ID: 0x0027</code>, <code>TYPE: 0x08</code> đi th&#244;ng suốt trọn vẹn cả 4 chặng từ <code>PC-S1</code> tới <code>PC-M1</code>).</em></p>
+<table class="report-table"><thead><tr>
+<th>M&#227; d&#242;ng</th>
+<th>Hop</th>
+<th>Source MAC</th>
+<th>Destination MAC</th>
+<th>Source IP</th>
+<th>Destination IP</th>
+<th>TTL</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>C1</strong></td>
+<td>1. <code>PC-S1 → SW1 → R1 Fa0/0</code></td>
+<td><code>000B.BE86.12A3</code></td>
+<td><code>0001.96C5.5601</code></td>
+<td><code>192.168.15.2</code></td>
+<td><code>192.168.15.130</code></td>
+<td><code>128</code></td>
+</tr>
+<tr>
+<td><strong>C2</strong></td>
+<td>2. <code>R1 Fa0/1 → R2 Fa0/0</code></td>
+<td><code>0001.96C5.5602</code></td>
+<td><code>000A.F3D7.2001</code></td>
+<td><code>192.168.15.2</code></td>
+<td><code>192.168.15.130</code></td>
+<td><code>127</code></td>
+</tr>
+<tr>
+<td><strong>C3</strong></td>
+<td>3. <code>R2 Fa0/1 → R3 Fa0/1</code></td>
+<td><code>000A.F3D7.2002</code></td>
+<td><code>0060.3EB0.A202</code></td>
+<td><code>192.168.15.2</code></td>
+<td><code>192.168.15.130</code></td>
+<td><code>126</code></td>
+</tr>
+<tr>
+<td><strong>C4</strong></td>
+<td>4. <code>R3 Fa0/0 → SW3 → PC-M1</code></td>
+<td><code>0060.3EB0.A201</code></td>
+<td><code>0030.F24E.5D9C</code></td>
+<td><code>192.168.15.2</code></td>
+<td><code>192.168.15.130</code></td>
+<td><code>125</code></td>
+</tr>
+</tbody></table>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/C1_Hop1.png" alt="Chặng C1 — Inbound PDU Details tại R1 (PC-S1 → SW1 → R1 Fa0/0, TTL = 128)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\C1_Hop1.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 45.</b> Chặng C1 — Inbound PDU Details tại R1 (PC-S1 → SW1 → R1 Fa0/0, TTL = 128)</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/C2_Hop2.png" alt="Chặng C2 — Outbound PDU Details tại R1 (R1 Fa0/1 → R2 Fa0/0, TTL = 127)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\C2_Hop2.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 46.</b> Chặng C2 — Outbound PDU Details tại R1 (R1 Fa0/1 → R2 Fa0/0, TTL = 127)</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/C3_Hop3.png" alt="Chặng C3 — Outbound PDU Details tại R2 (R2 Fa0/1 → R3 Fa0/1, TTL = 126)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\C3_Hop3.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 47.</b> Chặng C3 — Outbound PDU Details tại R2 (R2 Fa0/1 → R3 Fa0/1, TTL = 126)</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/C4_Hop4.png" alt="Chặng C4 — Outbound PDU Details tại R3 (R3 Fa0/0 → SW3 → PC-M1, TTL = 125)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\C4_Hop4.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 48.</b> Chặng C4 — Outbound PDU Details tại R3 (R3 Fa0/0 → SW3 → PC-M1, TTL = 125)</figcaption>
+</figure>
+<hr class="section-sep">
+<h2>3.5. Trả lời 7 c&#226;u hỏi Part 3</h2>
+<h3>C&#226;u 1: Trong Kịch bản C, <code>PC-S1</code> gửi ARP Request hỏi IP của <code>PC-M1</code> hay hỏi IP của Gateway? <code>PC-S1</code> quyết định dựa tr&#234;n cơ sở n&#224;o?</h3>
+<ul>
+<li><strong>Trả lời:</strong> <code>PC-S1</code> gửi ARP Request cho <strong>địa chỉ IP của Default Gateway l&#224; <code>192.168.15.1</code></strong> (cổng <code>R1 Fa0/0</code>), <strong>kh&#244;ng</strong> hỏi IP của <code>PC-M1</code> (<code>192.168.15.130</code>).</li>
+<li><strong>Cơ sở quyết định (Ph&#233;p to&#225;n bit <code>AND</code> với Subnet Mask):</strong></li>
+<p>Trước khi đ&#243;ng g&#243;i khung Ethernet, <code>PC-S1</code> lấy Subnet Mask của ch&#237;nh n&#243; l&#224; <code>255.255.255.128</code> (<code>/25</code>, octet thứ 4 ở dạng nhị ph&#226;n l&#224; <code>10000000</code>) thực hiện ph&#233;p <code>AND</code> nhị ph&#226;n với IP nguồn v&#224; IP đ&#237;ch:</p>
+<li>Địa chỉ mạng của <code>PC-S1</code> (<code>192.168.15.2</code>, octet thứ 4 l&#224; <code>00000010</code>):</li>
+<p><code>192.168.15.2 AND 255.255.255.128 = 192.168.15.0</code></p>
+<li>Ph&#233;p thử c&#249;ng mask với <code>PC-M1</code> (<code>192.168.15.130</code>, octet thứ 4 l&#224; <code>10000010</code>):</li>
+<p><code>192.168.15.130 AND 255.255.255.128 = 192.168.15.128</code></p>
+<li>V&#236; <code>192.168.15.128 ≠ 192.168.15.0</code>, <code>PC-S1</code> x&#225;c định m&#225;y đ&#237;ch <code>PC-M1</code> nằm ở <strong>kh&#225;c subnet</strong>, n&#234;n g&#243;i tin bắt buộc phải chuyển qua Default Gateway <code>192.168.15.1</code>. Khi bảng ARP trống, <code>PC-S1</code> ph&#225;t ARP Request với <code>TARGET IP: 192.168.15.1</code> để t&#236;m địa chỉ MAC của Gateway.</li>
+</ul>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/C_ARP_PCS1.png" alt="Bằng chứng C&#226;u 1 — ARP Request đầu ti&#234;n từ PC-S1 c&#243; TARGET IP l&#224; 192.168.15.1 (Gateway)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\C_ARP_PCS1.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 49.</b> Bằng chứng C&#226;u 1 — ARP Request đầu ti&#234;n từ PC-S1 c&#243; TARGET IP l&#224; 192.168.15.1 (Gateway)</figcaption>
+</figure>
+<hr class="section-sep">
+<h3>C&#226;u 2: C&#243; bao nhi&#234;u cặp ARP Request/Reply xảy ra trong lần ping đầu ti&#234;n v&#224; tr&#234;n những subnet n&#224;o? V&#236; sao g&#243;i đầu ti&#234;n thường b&#225;o <code>Request timed out</code> trong khi lần ping thứ hai th&#236; kh&#244;ng?</h3>
+<ul>
+<li><strong>Số cặp ARP v&#224; c&#225;c subnet:</strong> Trong lần ping đầu ti&#234;n khi cache trống, c&#243; tổng cộng <strong>4 cặp ARP Request/Reply</strong> xảy ra tr&#234;n <strong>4 subnet</strong> dọc theo đường đi của g&#243;i tin:</li>
+</ul>
+<ol>
+<li>Subnet <strong>Sales</strong> (<code>192.168.15.0/25</code>): <code>PC-S1</code> (<code>192.168.15.2</code>) hỏi <code>192.168.15.1</code> → <code>R1 Fa0/0</code> trả lời <code>0001.96C5.5601</code>.</li>
+<li>Subnet <strong>Link R1–R2</strong> (<code>192.168.15.248/30</code>): <code>R1 Fa0/1</code> (<code>192.168.15.249</code>) hỏi <code>192.168.15.250</code> → <code>R2 Fa0/0</code> trả lời <code>000A.F3D7.2001</code>.</li>
+<li>Subnet <strong>Link R2–R3</strong> (<code>192.168.15.252/30</code>): <code>R2 Fa0/1</code> (<code>192.168.15.253</code>) hỏi <code>192.168.15.254</code> → <code>R3 Fa0/1</code> trả lời <code>0060.3EB0.A202</code>.</li>
+<li>Subnet <strong>Marketing</strong> (<code>192.168.15.128/26</code>): <code>R3 Fa0/0</code> (<code>192.168.15.129</code>) hỏi <code>192.168.15.130</code> → <code>PC-M1</code> trả lời <code>0030.F24E.5D9C</code>.</li>
+</ol>
+<ul>
+<li><strong>Giải th&#237;ch hiện tượng <code>Request timed out</code> ở lần ping đầu:</strong></li>
+<p>Khi một router nhận g&#243;i tin IP cần chuyển tiếp nhưng bảng ARP chưa c&#243; địa chỉ MAC của next-hop (hoặc của m&#225;y đ&#237;ch <code>PC-M1</code>), router chưa thể đ&#243;ng g&#243;i khung Ethernet II n&#234;n hủy (drop) g&#243;i ICMP đang xử l&#253; để ph&#225;t bản tin ARP Request đi ph&#226;n giải địa chỉ trước (đồng thời tổng thời gian ph&#226;n giải ARP nối tiếp qua 4 subnet vượt thời gian chờ g&#243;i đầu). V&#236; vậy ở lần ping thứ nhất, g&#243;i đầu ti&#234;n b&#225;o <code>Request timed out.</code> (<code>Lost = 1 (25% loss)</code>), c&#242;n 3 g&#243;i tiếp theo nhận được Reply b&#236;nh thường. Sang lần ping thứ hai, cả 4 thiết bị (<code>PC-S1</code>, <code>R1</code>, <code>R2</code>, <code>R3</code>) đều đ&#227; lưu sẵn &#225;nh xạ IP–MAC trong <strong>ARP cache</strong>, n&#234;n cả 4/4 g&#243;i ICMP đều đi th&#244;ng suốt ngay lập tức (<code>Lost = 0 (0% loss)</code>).</p>
+</ul>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/Cau2_Ping_Lan1.png" alt="Bằng chứng C&#226;u 2 — Lần ping đầu ti&#234;n c&#243; g&#243;i đầu b&#225;o Request timed out (25% loss)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\Cau2_Ping_Lan1.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 50.</b> Bằng chứng C&#226;u 2 — Lần ping đầu ti&#234;n c&#243; g&#243;i đầu b&#225;o Request timed out (25% loss)</figcaption>
+</figure>
+<hr class="section-sep">
+<h3>C&#226;u 3: Chạy ping ở chế độ Realtime, ghi lại gi&#225; trị <code>TTL</code> trong d&#242;ng Reply v&#224; giải th&#237;ch con số đ&#243;.</h3>
+<ul>
+<li><strong>Gi&#225; trị ghi nhận:</strong> D&#242;ng phản hồi hiển thị <code>Reply from 192.168.15.130: bytes=32 time=1ms TTL=125</code> → <strong><code>TTL = 125</code></strong>.</li>
+<li><strong>Giải th&#237;ch:</strong> Con số <code>TTL=125</code> hiển thị ở d&#242;ng <code>Reply from...</code> l&#224; gi&#225; trị <code>TTL</code> của g&#243;i <strong>ICMP Echo Reply</strong> tr&#234;n chiều quay về từ <code>PC-M1</code> tới <code>PC-S1</code>. Trong Cisco Packet Tracer, <code>PC-M1</code> khởi tạo g&#243;i ICMP Echo Reply với gi&#225; trị mặc định <strong><code>TTL = 128</code></strong>. Tr&#234;n đường quay về (<code>PC-M1 → SW3 → R3 → R2 → R1 → SW1 → PC-S1</code>), g&#243;i tin đi qua đ&#250;ng <strong>3 router</strong> (<code>R3</code>, <code>R2</code>, <code>R1</code>); mỗi router giảm <code>TTL</code> đi <code>1</code> đơn vị: <code>128 - 1 - 1 - 1 = 125</code> (hai switch <code>SW3</code> v&#224; <code>SW1</code> hoạt động ở tầng li&#234;n kết dữ liệu n&#234;n kh&#244;ng giảm <code>TTL</code>).</li>
+</ul>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/Cau3_Ping_Lan2_TTL.png" alt="Bằng chứng C&#226;u 2 &amp; C&#226;u 3 — Lần ping thứ hai đạt 0% loss với gi&#225; trị phản hồi TTL = 125" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\Cau3_Ping_Lan2_TTL.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 51.</b> Bằng chứng C&#226;u 2 &amp; C&#226;u 3 — Lần ping thứ hai đạt 0% loss với gi&#225; trị phản hồi TTL = 125</figcaption>
+</figure>
+<hr class="section-sep">
+<h3>C&#226;u 4: Chạy <code>tracert</code> từ <code>PC-S1</code> tới <code>PC-M1</code>. Giải th&#237;ch c&#225;ch <code>tracert</code> sử dụng <code>TTL</code> v&#224; bản tin <code>ICMP Time Exceeded</code> để kh&#225;m ph&#225; từng hop (Kurose Ch. 5).</h3>
+<ul>
+<li><strong>Kết quả <code>tracert 192.168.15.130</code> tr&#234;n <code>PC-S1</code>:</strong> Kh&#225;m ph&#225; tuần tự đ&#250;ng 4 hop:</li>
+</ul>
+<ol>
+<li><code>192.168.15.1</code> (<code>R1 Fa0/0</code>)</li>
+<li><code>192.168.15.250</code> (<code>R2 Fa0/0</code>)</li>
+<li><code>192.168.15.254</code> (<code>R3 Fa0/1</code>)</li>
+<li><code>192.168.15.130</code> (<code>PC-M1</code>)</li>
+</ol>
+<ul>
+<li><strong>Giải th&#237;ch cơ chế hoạt động (Kurose &amp; Ross Ch. 5):</strong> Lệnh <code>tracert</code> gửi li&#234;n tiếp c&#225;c đợt g&#243;i thăm d&#242; (3 g&#243;i ICMP Echo Request mỗi đợt tr&#234;n Windows/Packet Tracer) hướng tới đ&#237;ch <code>192.168.15.130</code> với gi&#225; trị <code>TTL</code> khởi tạo tăng dần <code>1, 2, 3, ...</code>:</li>
+<li><strong>Đợt 1 (<code>TTL = 1</code>):</strong> G&#243;i tin vừa đến <code>R1</code> th&#236; bị <code>R1</code> giảm <code>TTL</code> từ <code>1</code> xuống <code>0</code>. <code>R1</code> hủy g&#243;i tin v&#224; gửi ngược về cho <code>PC-S1</code> bản tin b&#225;o lỗi <strong>ICMP Time Exceeded</strong> (Type 11, Code 0) c&#243; <code>Source IP = 192.168.15.1</code>. Nhờ đ&#243; <code>PC-S1</code> ghi nhận được địa chỉ IP v&#224; RTT của chặng 1 (<code>192.168.15.1</code>).</li>
+<li><strong>Đợt 2 (<code>TTL = 2</code>):</strong> G&#243;i tin qua <code>R1</code> (<code>TTL</code> c&#242;n <code>1</code>), đến <code>R2</code> bị giảm về <code>0</code>. <code>R2</code> hủy g&#243;i v&#224; gửi trả bản tin <strong>ICMP Time Exceeded</strong> từ <code>192.168.15.250</code> → x&#225;c định được chặng 2.</li>
+<li><strong>Đợt 3 (<code>TTL = 3</code>):</strong> G&#243;i tin qua <code>R1</code>, <code>R2</code> v&#224; hết hạn tại <code>R3</code> (<code>TTL = 0</code>) → <code>R3</code> gửi trả <strong>ICMP Time Exceeded</strong> từ <code>192.168.15.254</code> → x&#225;c định được chặng 3.</li>
+<li><strong>Đợt 4 (<code>TTL = 4</code>):</strong> G&#243;i tin đi qua cả 3 router v&#224; chạm tới đ&#237;ch <code>PC-M1</code> với <code>TTL = 1 &gt; 0</code>. V&#236; đ&#227; tới đ&#250;ng m&#225;y đ&#237;ch, <code>PC-M1</code> kh&#244;ng gửi Time Exceeded m&#224; phản hồi bằng <strong>ICMP Echo Reply</strong> (Type 0), b&#225;o hiệu cho <code>PC-S1</code> biết đ&#227; tới đ&#237;ch v&#224; kết th&#250;c qu&#225; tr&#236;nh <code>tracert</code>.</li>
+</ul>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/Cau4_Tracert.png" alt="Bằng chứng C&#226;u 4 — Kết quả lệnh tracert 192.168.15.130 hiển thị đủ 4 chặng" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\Cau4_Tracert.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 52.</b> Bằng chứng C&#226;u 4 — Kết quả lệnh tracert 192.168.15.130 hiển thị đủ 4 chặng</figcaption>
+</figure>
+<hr class="section-sep">
+<h3>C&#226;u 5: Sau Kịch bản C, chạy <code>show mac address-table</code> tr&#234;n <code>SW1</code> v&#224; <code>show arp</code> tr&#234;n <code>R2</code>. Mỗi bảng chứa những mục n&#224;o, v&#224; v&#236; sao bảng ARP của <code>R2</code> kh&#244;ng chứa địa chỉ MAC của <code>PC-S1</code>?</h3>
+<ul>
+<li><strong>C&#225;c mục trong bảng MAC của <code>SW1</code> (<code>show mac address-table</code>):</strong></li>
+<li>VLAN <code>1</code>, MAC <code>0001.96c5.5601</code>, kiểu <code>DYNAMIC</code>, cổng <strong><code>Fa0/24</code></strong> (cổng nối l&#234;n <code>R1 Fa0/0</code>).</li>
+<li>VLAN <code>1</code>, MAC <code>000b.be86.12a3</code>, kiểu <code>DYNAMIC</code>, cổng <strong><code>Fa0/1</code></strong> (cổng nối xuống <code>PC-S1</code>).</li>
+<p><em>(Switch <code>SW1</code> tự động học hai địa chỉ n&#224;y bằng c&#225;ch đọc trường <code>Source MAC</code> của c&#225;c khung Ethernet đi v&#224;o <code>Fa0/1</code> v&#224; <code>Fa0/24</code>).</em></p>
+<li><strong>C&#225;c mục trong bảng ARP của <code>R2</code> (<code>show arp</code>):</strong></li>
+<p>Bảng ARP của <code>R2</code> chỉ chứa &#225;nh xạ IP–MAC của c&#225;c giao diện thuộc ch&#237;nh <code>R2</code> (<code>Age = -</code>) v&#224; c&#225;c thiết bị kết nối trực tiếp ở tầng 2 với <code>R2</code>:</p>
+<li>Tr&#234;n <strong><code>FastEthernet0/0</code></strong> (Link <code>R1–R2</code>): <code>192.168.15.249</code> → <code>0001.96C5.5602</code> (l&#225;ng giềng <code>R1 Fa0/1</code>) v&#224; <code>192.168.15.250</code> → <code>000A.F3D7.2001</code> (cổng của <code>R2</code>).</li>
+<li>Tr&#234;n <strong><code>FastEthernet0/1</code></strong> (Link <code>R2–R3</code>): <code>192.168.15.253</code> → <code>000A.F3D7.2002</code> (cổng của <code>R2</code>) v&#224; <code>192.168.15.254</code> → <code>0060.3EB0.A202</code> (l&#225;ng giềng <code>R3 Fa0/1</code>).</li>
+<li>Tr&#234;n <strong><code>FastEthernet1/0</code></strong> (Server LAN): <code>192.168.15.241</code> → <code>0000.0CEE.81B0</code> (cổng của <code>R2</code>) v&#224; <code>192.168.15.242</code> → <code>0001.6441.5893</code> (server <code>DHCP-DNS</code> từ phi&#234;n cấp ph&#225;t DHCP).</li>
+<li><strong>V&#236; sao bảng ARP của <code>R2</code> KH&#212;NG chứa địa chỉ MAC của <code>PC-S1</code> (<code>000B.BE86.12A3</code>)?</strong></li>
+<p>Giao thức ARP v&#224; địa chỉ MAC chỉ c&#243; &#253; nghĩa cục bộ trong phạm vi một li&#234;n kết tầng 2 (một broadcast domain). Router <code>R1</code> ngăn miền quảng b&#225; của LAN Sales kh&#244;ng cho g&#243;i ARP broadcast lan sang li&#234;n kết <code>R1–R2</code>. Đồng thời, khi <code>R1</code> định tuyến g&#243;i tin IP từ <code>PC-S1</code> sang <code>R2</code> (chặng <code>C2</code>), <code>R1</code> đ&#227; b&#243;c bỏ ho&#224;n to&#224;n Ethernet header cũ (chứa <code>Source MAC = 000B.BE86.12A3</code>) v&#224; đ&#243;ng g&#243;i Ethernet header mới với <code>Source MAC = 0001.96C5.5602</code> (<code>R1 Fa0/1</code>). V&#236; <code>R2</code> chỉ nhận khung Ethernet trực tiếp từ <code>R1 Fa0/1</code> tr&#234;n li&#234;n kết <code>192.168.15.248/30</code>, <code>R2</code> chỉ lưu MAC của <code>R1 Fa0/1</code> v&#224; kh&#244;ng bao giờ nh&#236;n thấy MAC của <code>PC-S1</code>.</p>
+</ul>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/Cau5_SW1_MAC.png" alt="Bằng chứng C&#226;u 5 — Bảng MAC của SW1 sau Kịch bản C" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\Cau5_SW1_MAC.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 53.</b> Bằng chứng C&#226;u 5 — Bảng MAC của SW1 sau Kịch bản C</figcaption>
+</figure>
+<figure class="report-fig">
+  <img src="03_TV3_Phan_tich_IP_MAC/Anh/Cau5_R2_ARP.png" alt="Bằng chứng C&#226;u 5 — Bảng ARP của R2 sau Kịch bản C (chỉ chứa c&#225;c thiết bị nối trực tiếp)" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+  <div class="missing-img" style="display:none;">⚠️ Chưa có file ảnh <b>03_TV3_Phan_tich_IP_MAC\Anh\Cau5_R2_ARP.png</b> — Khi TV2 chụp lưu đúng tên file này vào thư mục, mở lại trang báo cáo ảnh sẽ tự động hiện ra!</div>
+  <figcaption><b>Hình 54.</b> Bằng chứng C&#226;u 5 — Bảng ARP của R2 sau Kịch bản C (chỉ chứa c&#225;c thiết bị nối trực tiếp)</figcaption>
+</figure>
+<hr class="section-sep">
+<h3>C&#226;u 6: Trong Kịch bản B, <code>Destination MAC</code> của frame do <code>PC-S1</code> gửi đi v&#224; <code>Source MAC</code> của frame chuyển tới <code>PC-IT1</code> c&#243; giống nhau kh&#244;ng? Điều n&#224;y cho biết g&#236; về địa chỉ MAC của c&#225;c cổng router?</h3>
+<ul>
+<li><strong>Trả lời:</strong> <strong>Kh&#244;ng giống nhau.</strong></li>
+<li>Tại d&#242;ng <strong><code>B1</code></strong> (<code>PC-S1 → R1 Fa0/0</code>), <code>Destination MAC</code> của frame do <code>PC-S1</code> gửi v&#224;o <code>R1</code> l&#224; <strong><code>0001.96C5.5601</code></strong> (MAC cổng <code>R1 Fa0/0</code>).</li>
+<li>Tại d&#242;ng <strong><code>B2</code></strong> (<code>R1 Fa1/0 → PC-IT1</code>), <code>Source MAC</code> của frame do <code>R1</code> gửi ra tới <code>PC-IT1</code> l&#224; <strong><code>00D0.D308.7E66</code></strong> (MAC cổng <code>R1 Fa1/0</code>, thuộc module <code>NM-1FE-TX</code> gắn th&#234;m).</li>
+<li><strong>Nhận x&#233;t về địa chỉ MAC của c&#225;c cổng router:</strong> Một router kết nối đồng thời nhiều subnet/miền quảng b&#225; kh&#225;c nhau; <strong>mỗi cổng giao tiếp vật l&#253; (interface) của router l&#224; một giao diện mạng độc lập v&#224; sở hữu một địa chỉ MAC vật l&#253; (burned-in address) ri&#234;ng biệt duy nhất</strong> (v&#237; dụ tr&#234;n <code>R1</code>: <code>Fa0/0</code> l&#224; <code>0001.96C5.5601</code>, <code>Fa0/1</code> l&#224; <code>0001.96C5.5602</code>, <code>Fa1/0</code> l&#224; <code>00D0.D308.7E66</code>), chứ kh&#244;ng phải cả router d&#249;ng chung một địa chỉ MAC.</li>
+<li><strong>Bằng chứng:</strong> &#212; <code>B1.Destination MAC</code> (<code>0001.96C5.5601</code>) v&#224; &#244; <code>B2.Source MAC</code> (<code>00D0.D308.7E66</code>) trong bảng Mục 3.3 c&#249;ng H&#236;nh 3.4 v&#224; H&#236;nh 3.5.</li>
+</ul>
+<hr class="section-sep">
+<h3>C&#226;u 7: Kết luận tổng hợp (Dựa tr&#234;n dữ liệu thực nghiệm của cả 3 kịch bản A, B, C)</h3>
+<p>Dựa tr&#234;n số liệu thực tế thu thập ở c&#225;c bảng Mục 3.2 (Kịch bản A), Mục 3.3 (Kịch bản B) v&#224; Mục 3.4 (Kịch bản C), nh&#243;m r&#250;t ra kết luận về quy luật biến đổi của 5 trường header khi g&#243;i tin đi qua <strong>Switch</strong> v&#224; qua <strong>Router</strong> như sau:</p>
+<ol>
+<li><strong>Khi g&#243;i tin đi qua Switch (thiết bị tầng 2 — Link Layer):</strong></li>
+</ol>
+<ul>
+<li><strong>Cả 5 trường <code>Source IP</code>, <code>Destination IP</code>, <code>Source MAC</code>, <code>Destination MAC</code> v&#224; <code>TTL</code> đều GIỮ NGUY&#202;N kh&#244;ng thay đổi.</strong></li>
+<li><em>Bằng chứng trong bảng:</em> Trong bảng Kịch bản A khi khung đi qua <code>SW1</code>, to&#224;n bộ 5 &#244; tương ứng giữa d&#242;ng <strong><code>A1</code></strong> (<code>PC-S1 → SW1</code>) v&#224; d&#242;ng <strong><code>A2</code></strong> (<code>SW1 → PC-S2</code>) đều tr&#249;ng kh&#237;t tuyệt đối: <code>A1.Source MAC = A2.Source MAC = 000B.BE86.12A3</code>, <code>A1.Destination MAC = A2.Destination MAC = 0040.0BE9.D614</code>, <code>A1.Source IP = A2.Source IP = 192.168.15.2</code>, <code>A1.Destination IP = A2.Destination IP = 192.168.15.3</code>, v&#224; <code>A1.TTL = A2.TTL = 128</code> (tương tự khi đi qua <code>SW1</code> tr&#234;n đoạn <code>C1</code> v&#224; qua <code>SW3</code> tr&#234;n đoạn <code>C4</code>).</li>
+<li><em>Giải th&#237;ch:</em> Switch hoạt động ở tầng li&#234;n kết dữ liệu (Layer 2); n&#243; chỉ đọc <code>Destination MAC</code> trong Ethernet header để tra bảng MAC v&#224; chuyển tiếp nguy&#234;n vẹn khung Ethernet ra cổng đ&#237;ch trong c&#249;ng một LAN, kh&#244;ng b&#243;c t&#225;ch hay viết lại Ethernet header v&#224; kh&#244;ng can thiệp v&#224;o IP header tầng 3.</li>
+</ul>
+<ol>
+<li><strong>Khi g&#243;i tin đi qua Router (thiết bị tầng 3 — Network Layer):</strong></li>
+</ol>
+<ul>
+<li><strong><code>Source IP</code> v&#224; <code>Destination IP</code>: GIỮ NGUY&#202;N kh&#244;ng đổi xuy&#234;n suốt từ nguồn tới đ&#237;ch cuối c&#249;ng (end-to-end).</strong></li>
+<li><em>Bằng chứng trong bảng:</em> Ở Kịch bản B khi đi qua <code>R1</code>, <code>B1.Source IP = B2.Source IP = 192.168.15.2</code> v&#224; <code>B1.Destination IP = B2.Destination IP = 192.168.15.194</code>. Ở Kịch bản C khi đi qua cả 3 router <code>R1, R2, R3</code>, cả 4 &#244; <code>C1.Source IP</code>, <code>C2.Source IP</code>, <code>C3.Source IP</code>, <code>C4.Source IP</code> đều giữ nguy&#234;n <code>192.168.15.2</code>, v&#224; cả 4 &#244; <code>C1.Destination IP</code>..<code>C4.Destination IP</code> đều giữ nguy&#234;n <code>192.168.15.130</code>.</li>
+<li><em>Giải th&#237;ch:</em> Địa chỉ IP định danh logic cho host gửi gốc v&#224; host nhận cuối c&#249;ng tr&#234;n to&#224;n li&#234;n mạng (khi mạng nội bộ kh&#244;ng d&#249;ng NAT); c&#225;c router trung gian chỉ đọc <code>Destination IP</code> để tra bảng định tuyến t&#236;m next-hop.</li>
+<li><strong><code>Source MAC</code> v&#224; <code>Destination MAC</code>: THAY ĐỔI ho&#224;n to&#224;n tại mỗi Router theo từng chặng (hop-by-hop).</strong></li>
+<li><em>Bằng chứng trong bảng:</em></li>
+<li>Ở Kịch bản B khi qua <code>R1</code>, cặp <code>(Source MAC → Destination MAC)</code> đổi từ <code>(B1.Source MAC = 000B.BE86.12A3 → B1.Destination MAC = 0001.96C5.5601)</code> sang <code>(B2.Source MAC = 00D0.D308.7E66 → B2.Destination MAC = 0002.4A9D.56AA)</code>.</li>
+<li>Ở Kịch bản C, cặp <code>(Source MAC → Destination MAC)</code> thay đổi sau mỗi router qua cả 4 d&#242;ng:</li>
+<li>D&#242;ng <code>C1</code> (Sales): <code>000B.BE86.12A3 → 0001.96C5.5601</code></li>
+<li>Qua <code>R1</code> sang d&#242;ng <code>C2</code> (Link R1–R2): <code>0001.96C5.5602 → 000A.F3D7.2001</code></li>
+<li>Qua <code>R2</code> sang d&#242;ng <code>C3</code> (Link R2–R3): <code>000A.F3D7.2002 → 0060.3EB0.A202</code></li>
+<li>Qua <code>R3</code> sang d&#242;ng <code>C4</code> (Marketing): <code>0060.3EB0.A201 → 0030.F24E.5D9C</code></li>
+<li><em>Giải th&#237;ch:</em> Địa chỉ MAC chỉ c&#243; phạm vi định danh tr&#234;n từng li&#234;n kết vật l&#253; tầng 2. Tại mỗi router, khung Ethernet của chặng trước bị gỡ bỏ (decapsulation) ở cổng nhận; sau khi định tuyến g&#243;i IP sang cổng xuất v&#224; tra bảng ARP của li&#234;n kết mới, router đ&#243;ng g&#243;i khung Ethernet mới (encapsulation) với <code>Source MAC</code> l&#224; MAC cổng xuất của ch&#237;nh router đ&#243; v&#224; <code>Destination MAC</code> l&#224; MAC cổng nhận của router kế tiếp (hoặc MAC của host đ&#237;ch ở chặng cuối c&#249;ng).</li>
+<li><strong><code>TTL</code> (Time To Live): GIẢM ĐI 1 ĐƠN VỊ mỗi khi đi qua một Router.</strong></li>
+<li><em>Bằng chứng trong bảng:</em> Ở Kịch bản B khi qua <code>R1</code>, <code>TTL</code> giảm từ <code>B1.TTL = 128</code> xuống <code>B2.TTL = 127</code>. Ở Kịch bản C khi lần lượt đi qua <code>R1</code>, <code>R2</code> v&#224; <code>R3</code>, <code>TTL</code> giảm đều từng nấc 1 đơn vị: <code>C1.TTL = 128</code> → <code>C2.TTL = 127</code> → <code>C3.TTL = 126</code> → <code>C4.TTL = 125</code>.</li>
+<li><em>Giải th&#237;ch:</em> Mỗi router chuyển tiếp g&#243;i IP ở tầng 3 bắt buộc phải trừ <code>TTL</code> đi <code>1</code> (v&#224; cập nhật lại IP Header Checksum) để ngăn g&#243;i tin lưu chuyển v&#244; tận nếu mạng xảy ra v&#242;ng lặp định tuyến (routing loop); khi <code>TTL</code> giảm về <code>0</code>, router hủy g&#243;i tin v&#224; gửi th&#244;ng b&#225;o <code>ICMP Time Exceeded</code>.</li>
+</ul>
+
+
+</body>
+</html>
